@@ -1,6 +1,7 @@
 import { FC } from "hono/jsx";
 import { Layout } from "./Layout";
 import type { Appointment } from "../db/types";
+import { statusLabel } from "../status";
 
 type AppointmentConfirmationProps = {
   appointment: Appointment;
@@ -14,23 +15,23 @@ export const AppointmentConfirmation: FC<AppointmentConfirmationProps> = ({
   <Layout>
     <article>
       <header>
-        <h1>Appointment Confirmed</h1>
+        <h1>预约已确认</h1>
       </header>
       <p>
-        <strong>Agent:</strong> {agentName}
+        <strong>智能体：</strong> {agentName}
       </p>
       <p>
-        <strong>Therapist:</strong> {appointment.therapist_name}
+        <strong>治疗师：</strong> {appointment.therapist_name}
       </p>
       <p>
-        <strong>Scheduled:</strong> {appointment.scheduled_at}
+        <strong>预约时间：</strong> {appointment.scheduled_at}
       </p>
       <p>
-        <strong>Status:</strong> {appointment.status}
+        <strong>状态：</strong> {statusLabel(appointment.status)}
       </p>
     </article>
     <p>
-      <a href={`/agents/${appointment.agent_id}`}>← Back to agent</a>
+      <a href={`/agents/${appointment.agent_id}`}>← 返回智能体详情</a>
     </p>
   </Layout>
 );

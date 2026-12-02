@@ -28,13 +28,13 @@ export const AppointmentForm: FC<AppointmentFormProps> = ({
   values = {},
 }) => (
   <Layout>
-    <h1>Book an Appointment</h1>
+    <h1>预约治疗</h1>
     <p>
-      Agent: <strong>{agentName}</strong>
+      智能体：<strong>{agentName}</strong>
     </p>
     <form method="post" action={`/agents/${agentId}/appointments`}>
       <label>
-        Therapist Name
+        治疗师姓名
         <input
           type="text"
           name="therapist_name"
@@ -47,7 +47,7 @@ export const AppointmentForm: FC<AppointmentFormProps> = ({
         )}
       </label>
       <label>
-        Date
+        日期
         <input
           type="date"
           name="date"
@@ -58,7 +58,7 @@ export const AppointmentForm: FC<AppointmentFormProps> = ({
         {errors.date && <small id="err-date">{errors.date}</small>}
       </label>
       <label>
-        Time
+        时间
         <input
           type="time"
           name="time"
@@ -73,10 +73,10 @@ export const AppointmentForm: FC<AppointmentFormProps> = ({
           <strong>{errors.general}</strong>
         </p>
       )}
-      <button type="submit">Book Appointment</button>
+      <button type="submit">确认预约</button>
     </form>
     <p>
-      <a href={`/agents/${agentId}`}>← Back to agent</a>
+      <a href={`/agents/${agentId}`}>← 返回智能体详情</a>
     </p>
   </Layout>
 );

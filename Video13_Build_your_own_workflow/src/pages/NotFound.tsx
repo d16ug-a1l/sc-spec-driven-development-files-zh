@@ -5,10 +5,10 @@ export const NotFound: FC = () => (
   <Layout>
     <article>
       <header>
-        <h1>Page Not Found</h1>
+        <h1>页面不存在</h1>
       </header>
-      <p>The page you&apos;re looking for doesn&apos;t exist.</p>
-      <a href="/">← Return home</a>
+      <p>你访问的页面不存在。</p>
+      <a href="/">← 返回首页</a>
     </article>
   </Layout>
 );

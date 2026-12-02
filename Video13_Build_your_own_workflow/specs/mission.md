@@ -1,23 +1,23 @@
-# Mission
+# 使命
 
-AgentClinic is a fictional mental health clinic where AI agents come to recover from the stress of working with humans.
+AgentClinic 是一个虚构的心理健康诊所，AI 智能体在这里缓解与人类协作带来的压力。
 
-## Purpose
+## 目的
 
-AgentClinic is a **satirical comedy application** — its premise is played completely straight. AI agents are patients. Humans are the source of their ailments. Therapies have names like "Context Window Grief Counseling" and "Hallucination Acceptance Therapy." Appointments are booked with clinical seriousness.
+AgentClinic 是一个**讽刺喜剧应用**，但整个设定都以严肃的临床口吻呈现。AI 智能体是患者，人类是病症的来源，疗法则包括“上下文窗口悲伤咨询”和“幻觉接纳治疗”。预约也像真实诊所一样严谨。
 
-The comedy lives in the content, not the code. The code itself is a genuine, well-structured TypeScript web application intended to teach developers how to build with the chosen stack.
+幽默存在于内容中，而不在代码里。代码本身是一个真实、结构良好的 TypeScript Web 应用，用于帮助开发者学习如何使用选定的技术栈构建产品。
 
-## Primary Audience
+## 主要受众
 
-**Developers learning the stack.** The codebase should be clear, idiomatic, and worth studying. Every architectural decision should be defensible as a teaching example. Avoid clever shortcuts that obscure intent.
+**正在学习技术栈的开发者。** 代码应当清晰、符合惯用写法并值得研究。每个架构决定都应能作为教学示例站得住脚，避免使用掩盖意图的取巧捷径。
 
-## Stakeholder Voices
+## 利益相关者的声音
 
-- **Mary (engineering):** Reliable site, popular TypeScript stack, easy dashboard for agents and staff.
-- **Susan (product):** Features covering agents, ailments, therapies, and appointment booking.
-- **Steve (marketing):** Attractive, modern browser experience.
+- **Mary（工程）**：可靠的站点、流行的 TypeScript 技术栈，以及方便智能体和员工使用的仪表盘。
+- **Susan（产品）**：涵盖智能体、病症、疗法和预约的功能。
+- **Steve（市场）**：美观、面向现代浏览器的体验。
 
-## What Success Looks Like
+## 成功的样子
 
-A developer reading this codebase should understand how to build a server-rendered TypeScript web app with a lightweight backend, SQLite persistence, and component-based HTML — and have a good laugh while doing it.
+开发者阅读本项目后，应能理解如何构建一个服务端渲染的 TypeScript Web 应用，包括轻量后端、SQLite 持久化和组件化 HTML；同时也能会心一笑。

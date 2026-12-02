@@ -1,58 +1,52 @@
-# Phase 1 Validation — Hello Hono
+# 第一阶段验收——Hello Hono
 
-## Definition of Done
+## 完成定义
 
-All of the following must be true before this branch is merged.
+合并前以下条件必须全部成立。
 
-### 1. TypeScript compiles cleanly
+### 1. TypeScript 编译通过
 
-```
+```bash
 npm run typecheck
 ```
 
-Must exit with code 0 and produce no errors or warnings.
+必须返回 0，且没有错误或警告。
 
-### 2. Server starts
+### 2. 服务器可以启动
 
-```
+```bash
 npm run dev
 ```
 
-Must start without errors. The terminal should show the server is listening (port 3000 or logged port).
+服务器应无错误启动并显示监听端口。
 
-### 3. Route returns an HTML home page
+### 3. 首页返回 HTML
 
-```
+```bash
 curl -s http://localhost:3000
 ```
 
-HTTP status must be `200 OK`. Response body must be HTML and must contain:
+状态必须为 `200 OK`，且包含文本为 `AgentClinic` 的 `<h1>` 和一段简短标语。
 
-- An `<h1>` element with the text `AgentClinic`
-- A tagline (any short descriptive text; exact wording is implementation choice)
+### 4. 依赖版本和 TypeScript 配置正确
 
-### 4. Hono version is pinned
+- `package.json` 中的 `hono` 不带 `^` 或 `~`
+- `tsconfig.json` 包含 `"strict": true`
 
-`package.json` must list `hono` without a `^` or `~` range prefix.
+### 5. 响应式设计已就位
 
-### 5. Strict TypeScript is on
+HTML 必须包含 `<meta name="viewport" content="width=device-width, initial-scale=1.0">`，`static/style.css` 必须使用 CSS 自定义属性，并至少包含一个 `min-width` 媒体查询。
 
-`tsconfig.json` must contain `"strict": true`.
+### 6. 测试脚本已接通
 
-### 6. Responsive design is in place
-
-The rendered HTML must contain `<meta name="viewport" content="width=device-width, initial-scale=1.0">`. `static/style.css` must use CSS custom properties and at least one `min-width` media query.
-
-### 7. Test script is wired up
-
-```
+```bash
 npm test
 ```
 
-Must exit with code 0. No test files are required for this phase, but the script must exist and Vitest must be installed.
+必须返回 0。此阶段不要求测试文件，但脚本必须存在，且已安装 Vitest。
 
-## Not Required
+## 不要求
 
-- No additional test cases required for this phase beyond what is listed above
-- No CI pipeline required
-- Browser rendering not checked (curl is sufficient)
+- 除上述内容外不要求额外测试
+- 无需 CI
+- 无需浏览器检查

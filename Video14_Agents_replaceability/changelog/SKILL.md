@@ -1,47 +1,47 @@
 ---
 name: changelog
-description: Maintains CHANGELOG.md in the project root using git commit history. Use when the user invokes /changelog, asks to "update the changelog", "generate a changelog", or wants to record what changed before merging a branch. Creates the file from scratch if it doesn't exist (all commits grouped by date); otherwise appends only commits newer than the last recorded date.
+description: 使用 Git 提交历史维护项目根目录的 CHANGELOG.md。当用户调用 /changelog、要求“更新变更日志”“生成变更日志”，或希望在合并分支前记录改动时使用。文件不存在时从完整提交历史创建；文件已存在时仅追加比最后记录日期更新的提交。
 ---
 
-# Changelog Skill
+# 变更日志技能
 
-## Workflow
+## 工作流
 
-1. Run the script from the project root:
+1. 在项目根目录运行脚本：
 
 ```bash
 python3 <skill-dir>/scripts/changelog.py
 ```
 
-Where `<skill-dir>` is the directory containing this skill. Claude Code exposes the skill path — use it directly.
+`<skill-dir>` 是当前技能所在目录。Claude Code 会提供技能路径，可直接使用。
 
-2. The script handles both cases automatically:
-   - **No CHANGELOG.md**: reads full git history, writes the file with all dates
-   - **CHANGELOG.md exists**: finds the newest `## YYYY-MM-DD` heading, fetches commits after that date, prepends new sections
+2. 脚本会自动处理两种情况：
+   - **没有 `CHANGELOG.md`**：读取完整 Git 历史并按日期创建文件
+   - **已有 `CHANGELOG.md`**：找到最新的 `## YYYY-MM-DD` 标题，获取其后的提交，并将新章节放在最前面
 
-3. Review the output, edit bullet wording if needed, then commit `CHANGELOG.md` as part of the merge commit.
+3. 检查输出，必要时润色条目，然后将 `CHANGELOG.md` 随合并提交一起提交。
 
-## Format
+## 格式
 
 ```markdown
-# Changelog
+# 变更日志
 
 ## 2026-03-31
 
-- Add responsive design to layout and CSS
-- Add Vitest test suite for components and routes
+- 为布局和 CSS 添加响应式设计
+- 为组件和路由添加 Vitest 测试套件
 
 ## 2026-03-30
 
-- Initial project scaffold
+- 初始化项目骨架
 ```
 
-- One `# Changelog` title at the top
-- Date headings as `## YYYY-MM-DD`, newest first
-- Each commit is one bullet; wording may be cleaned up manually after generation
+- 顶部只有一个 `# 变更日志` 标题
+- 日期标题使用 `## YYYY-MM-DD`，最新日期在前
+- 每个提交对应一个条目，可手动润色措辞
 
-## Notes
+## 说明
 
-- Run from the **project root** (same directory as `.git/`)
-- Commit subjects come directly from `git log`; clean them up manually if needed
-- The script is idempotent: re-running when nothing is new prints a message and exits without modifying the file
+- 必须从**项目根目录**运行，即包含 `.git/` 的目录
+- 提交标题直接来自 `git log`，必要时手动清理
+- 脚本是幂等的：没有新提交时只输出提示，不修改文件

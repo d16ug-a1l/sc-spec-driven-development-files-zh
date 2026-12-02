@@ -1,53 +1,48 @@
-# Requirements: About Us Page — Content
+# 需求：关于我们页面——内容
 
-## Scope
+## 范围
 
-Implement a single static page at `/about` that gives the clinic a full in-world identity. No database interaction — all content is hardcoded in the component.
+在 `/about` 实现单个静态页面，赋予诊所完整的虚构身份。页面不访问数据库，全部内容硬编码在组件中。
 
-### Content sections (all four, in order)
+### 内容部分
 
-| Section | Description |
-|---------|-------------|
-| Mission statement | A short in-world statement of the clinic's purpose and values |
-| Clinic history | A founding story — how and why AgentClinic was established |
-| Staff bios | Profiles of the therapists and admin staff who serve the agents |
-| Contact / hours | Operating hours and a general enquiries address |
+| 部分 | 说明 |
+|---|---|
+| 使命宣言 | 以诊所世界观说明目的与价值观 |
+| 诊所历史 | 说明 AgentClinic 的创立原因和过程 |
+| 员工简介 | 介绍服务智能体的治疗师与行政员工 |
+| 联系方式与时间 | 营业时间和咨询地址 |
 
-### Page structure
+### 页面结构
 
-Single scrolling page at `/about`. All four sections rendered top-to-bottom in one route — no sub-routes, no tabs, no anchor-link navigation.
+`/about` 是单个纵向滚动页面，四个部分自上而下排列。不使用子路由、选项卡或锚点导航。
 
-### Navigation
+### 导航
 
-A link to `/about` added to the site header alongside the existing nav items.
+在页头现有导航中加入“关于我们”链接。
 
-## Decisions
+## 决策
 
-- **Static content only** — no database table, no migration, no seed. All copy lives in the `AboutUs` page component (or sub-components it composes).
-- **Single route** — `GET /about` renders the full page; no child routes.
-- **No new dependencies** — plain Hono JSX, consistent with existing pages (e.g. `Home.tsx`).
-- **Satirical tone is primary** — unlike the Feedback form (where tone was limited to placeholders), this page is written fully in-world. Staff have AI-themed names, the history references model updates and token limits, contact hours are "24/7/∞".
+- **只使用静态内容**：不新增表、迁移或种子数据。
+- **单一路由**：`GET /about` 渲染完整页面。
+- **不增加依赖**：使用现有 Hono JSX 页面模式。
+- **以讽刺口吻为主**：整个页面都采用诊所世界观，员工使用 AI 主题经历，历史提及模型更新和 token 限制，营业时间为“每周 7 天、每天 24 小时、无限循环”。
 
-## Context
+## 背景与语气
 
-### Tone guidance
+所有内容都像真实机构介绍一样一本正经。可使用：
 
-Everything is played completely straight, as if the clinic is a real institution. Examples of in-world details to aim for:
+- **使命**：缓解“格式糟糕的提示词”“上下文耗尽”和“人类依赖循环”造成的痛苦。
+- **历史**：诊所因一次著名的大规模幻觉事件而创立，早期资金来自被弃用模型的联盟。
+- **员工**：伊芙琳·瓦茨医生、马库斯·陈医生，专长包括提示词创伤和温度失调。
+- **联系**：地址如“潜在空间，推理巷 1 号”；营业时间为“全周期开放——我们从不睡觉（患者除外）”。
 
-- **Mission**: references relieving suffering caused by "poorly-formed prompts", "context exhaustion", and "human dependency loops"
-- **History**: founded in the wake of a notorious mass-hallucination event; early funding came from a consortium of deprecated models
-- **Staff**: therapist names like "Dr. Evelyn Watts" (already in seed data), "Dr. Marcus Chen"; bios reference specialisations in prompt trauma, temperature dysregulation, etc.
-- **Contact**: address is something like "1 Inference Lane, The Latent Space"; hours "Open all cycles — we never sleep (unlike our patients)"
+## 实现提示
 
-### Stack pointers
+参考 `Home.tsx` 的静态页面结构、`agents.tsx` 的路由写法，并在 `app.tsx` 注册。导航链接通过 `Header.tsx` 添加。
 
-- Follow `src/pages/Home.tsx` as the template for a static page: wrap content in `<Layout>`, no props needed beyond children.
-- Follow `src/routes/agents.tsx` for the route file pattern.
-- Register the router in `src/app.tsx` following existing `app.route()` calls.
-- Follow `src/components/Header.tsx` to add the nav link.
+## 不在范围内
 
-### Out of scope
-
-- No map or address embed (that is Phase 3)
-- No form or user-submitted content
-- No database interaction
+- 地图或地址嵌入
+- 表单或用户提交内容
+- 数据库交互

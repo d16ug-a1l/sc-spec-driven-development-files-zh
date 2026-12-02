@@ -1,43 +1,45 @@
-# Requirements — Phase 2: Agents & Ailments
+# 需求——第二阶段：智能体与病症
 
-## Scope
+## 范围
 
-Phase 2 delivers the first real content of AgentClinic: a shared layout system, a SQLite database with seed data, and the first two domain entities — agents and ailments.
+第二阶段交付 AgentClinic 的第一批真实内容：共享布局、带示例数据的 SQLite 数据库，以及智能体和病症两个领域实体。
 
-## Decisions
+## 决策
 
-### Layout
-- A server-side JSX layout component wraps every route: header, nav, main, footer.
-- CSS uses **PicoCSS** (classless variant) for base styling — loaded via CDN or npm package, no build step required.
-- A minimal `styles.css` supplements Pico with any project-specific overrides (custom properties for brand tokens if needed).
-- Mobile-first responsive layout is provided by Pico out of the box.
+### 布局
 
-### Database
-- SQLite via `better-sqlite3`.
-- Migrations are plain `.sql` files (e.g., `001_create_agents.sql`) in a `migrations/` directory.
-- A TypeScript bootstrap function reads and executes migration files in filename order at server startup.
-- No ORM; queries are written directly in TypeScript using `better-sqlite3`.
+- 所有路由都由服务端 JSX 布局包裹，包含页头、导航、主内容区和页脚。
+- 使用 **PicoCSS** 无类版本提供基础样式，可通过 CDN 或 npm 加载。
+- 少量项目样式用于覆盖或补充 Pico，品牌变量使用 CSS 自定义属性。
+- 响应式布局由 Pico 默认提供。
 
-### Seed Data
-- Seed scripts populate `agents` and `ailments` tables with fictional but coherent entries.
-- Seeds run after migrations, are idempotent (safe to run more than once), and live in a `seeds/` directory or alongside migrations.
+### 数据库
 
-### Routes
-- `GET /agents` — list all agents (name, model type, status).
-- `GET /agents/:id` — single agent profile: name, model type, current status, presenting complaints (linked ailments).
-- `GET /ailments` — list all ailments.
-- Agents and ailments are linked via a join table (`agent_ailments`).
+- 通过 `better-sqlite3` 使用 SQLite。
+- 迁移是 `migrations/` 下的普通 `.sql` 文件，如 `001_create_agents.sql`。
+- 启动时按文件名顺序执行迁移。
+- 不使用 ORM，查询直接写在 TypeScript 中。
 
-## Context
+### 示例数据
 
-This phase establishes patterns that every later phase builds on:
-- The layout component is the base for all future pages.
-- The migration + seed pattern is reused in Phases 3, 4, and 5.
-- The agent detail page is the anchor for appointment booking in Phase 4.
+- 为 `agents` 和 `ailments` 写入虚构但连贯的数据。
+- 种子脚本在迁移后运行，可重复执行且不会产生重复记录。
 
-See `specs/mission.md` for domain context and `specs/tech-stack.md` for stack constraints.
+### 路由
 
-## Out of Scope
-- Therapies, appointments, and the staff dashboard (later phases).
-- Auth, email, or any external integrations.
-- Error pages and input sanitization (Phase 7).
+- `GET /agents`：列出全部智能体的名称、模型和状态。
+- `GET /agents/:id`：显示智能体详情和关联病症。
+- `GET /ailments`：列出全部病症。
+- 智能体与病症通过 `agent_ailments` 连接表建立多对多关系。
+
+## 背景
+
+本阶段建立的模式将被后续阶段复用：共享布局、SQL 迁移、幂等种子脚本、Hono 路由和服务端 JSX 组件。智能体详情页也将成为预约功能的入口。
+
+请参阅 `specs/mission.md` 了解领域背景，参阅 `specs/tech-stack.md` 了解技术约束。
+
+## 不在范围内
+
+- 疗法、预约和员工仪表盘
+- 身份验证、邮件或外部集成
+- 错误页面和输入清理

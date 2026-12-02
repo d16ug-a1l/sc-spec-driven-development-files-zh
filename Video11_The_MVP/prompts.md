@@ -1,23 +1,23 @@
-# Lesson 10 — Prompts
+# 第 10 课 — 提示词
 
-## Prompt 1
+## 提示词 1
 
-Go through all the features on specs/roadmap.md, make a mvp branch, and ask me about the feature specs needed to complete an MVP.
-Create:
- - A new directory under specs for this feature work
- - In there:
-  - `plan.md` for the task list
-  - `requirements.md` for the scope, decisions, context
-  - `validation.md` for how to know the implementation succeeded and can be merged
+通读 specs/roadmap.md 中的所有功能，创建一个 `mvp` 分支，并就完成 MVP 所需的功能规格向我提问。
+创建：
+ - 在 specs 下为此功能工作新建一个目录
+ - 在该目录中创建：
+  - `plan.md`，用于列出任务清单。
+  - `requirements.md`，用于说明范围、决策和背景。
+  - `validation.md`，用于说明如何判断实现已成功并可合并。
 
-Refer to specs/mission.md and specs/tech-stack.md plus the existing feature specs for guidance.
+请参考 specs/mission.md、specs/tech-stack.md 以及现有功能规格获取指导。
 
-Important: You *must* use your AskUserQuestion tool, grouped on these 3, before writing to disk.
+重要：在写入磁盘之前，你*必须*使用 AskUserQuestion 工具，就这 3 项分组向我提问。
 
-## Prompt 2
+## 提示词 2
 
-Implement this plan.
+实现此计划。
 
-## Prompt 3
+## 提示词 3
 
-Based on the MVP, did you find anything that needs clarification in the specs?
+基于这个 MVP，你是否发现规格中有任何需要澄清的内容？

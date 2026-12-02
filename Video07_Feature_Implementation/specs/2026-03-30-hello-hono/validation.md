@@ -1,46 +1,46 @@
-# Phase 1 Validation — Hello Hono
+# 第一阶段验收——Hello Hono
 
-## Definition of Done
+## 完成定义
 
-All of the following must be true before this branch is merged.
+合并分支前，以下条件必须全部成立。
 
-### 1. TypeScript compiles cleanly
+### 1. TypeScript 编译通过
 
-```
+```bash
 npm run typecheck
 ```
 
-Must exit with code 0 and produce no errors or warnings.
+必须返回 0，且没有错误或警告。
 
-### 2. Server starts
+### 2. 服务器可以启动
 
-```
+```bash
 npm run dev
 ```
 
-Must start without errors. The terminal should show the server is listening (port 3000 or logged port).
+服务器必须无错误启动，终端应显示监听端口（3000 或日志中的实际端口）。
 
-### 3. Route returns an HTML home page
+### 3. 路由返回 HTML 首页
 
-```
+```bash
 curl -s http://localhost:3000
 ```
 
-HTTP status must be `200 OK`. Response body must be HTML and must contain:
+HTTP 状态必须为 `200 OK`，响应应包含：
 
-- An `<h1>` element with the text `AgentClinic`
-- A tagline (any short descriptive text; exact wording is implementation choice)
+- 文本为 `AgentClinic` 的 `<h1>`
+- 一段简短描述；具体措辞由实现决定
 
-### 4. Hono version is pinned
+### 4. Hono 版本已固定
 
-`package.json` must list `hono` without a `^` or `~` range prefix.
+`package.json` 中的 `hono` 不得带 `^` 或 `~` 范围前缀。
 
-### 5. Strict TypeScript is on
+### 5. 严格 TypeScript 已启用
 
-`tsconfig.json` must contain `"strict": true`.
+`tsconfig.json` 必须包含 `"strict": true`。
 
-## Not Required
+## 不要求
 
-- No automated tests needed for this phase
-- No CI pipeline required
-- Browser rendering not checked (curl is sufficient)
+- 本阶段无需自动化测试
+- 无需 CI 流水线
+- 无需检查浏览器渲染，使用 `curl` 即可

@@ -1,17 +1,17 @@
-# Lesson 09 — Prompts
+# 第 09 课 — 提示词
 
-## Prompt 1
+## 提示词 1
 
-Our brand colors are orange and black.
+我们的品牌色是橙色和黑色。
 
-## Prompt 2
+## 提示词 2
 
-Use extracted props definitions with a TypeScript type instead of inline and re-run tests.
+将 Props 定义提取为 TypeScript 类型，而不是使用内联定义，并重新运行测试。
 
-## Prompt 3
+## 提示词 3
 
-Do a deep review: Spawn multiple subagents to go through all the changes on this branch from three different perspectives and see if anything doesn't make sense, could be better, etc.
+进行一次深入审查：启动多个子代理，从三个不同角度检查此分支上的所有更改，看看是否有不合理、可以改进等问题。
 
-## Prompt 4
+## 提示词 4
 
-Use your changelog skill to update the changelog with work done on this branch.
+使用你的 changelog 技能，将此分支上完成的工作更新到变更日志中。

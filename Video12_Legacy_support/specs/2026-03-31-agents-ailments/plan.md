@@ -1,55 +1,50 @@
-# Plan — Phase 2: Agents & Ailments
+# 计划——第二阶段：智能体与病症
 
-Numbered task groups in implementation order. Each group is independently reviewable.
+以下任务组按实现顺序排列，每组都可独立评审。
 
----
+## 任务组 1——共享布局
 
-## Group 1 — Shared Layout Component
+1. 安装 `@picocss/pico` 或引用 CDN，并在 `package.json` 中确认版本
+2. 创建 `Layout.tsx`，接收 `title` 和 `children`，渲染完整的 HTML 外壳、导航和页脚，并链接 Pico 样式
+3. 创建项目自定义样式表，并通过 Hono 静态中间件提供
+4. 让现有 `/` 路由在 `Layout` 内渲染
+5. 启动开发服务器，确认 Pico 基础样式、页头、导航和页脚可见
 
-1. Install `@picocss/pico` (or reference the CDN link) — confirm version in `package.json`.
-2. Create `src/components/Layout.tsx` — server-side JSX component accepting `title` and `children` props; renders `<html>`, `<head>`, `<header>`, `<nav>`, `<main>`, and `<footer>`; links Pico stylesheet in `<head>`.
-3. Create `src/static/styles.css` for any project-specific overrides; serve via Hono's static middleware.
-4. Update existing `/` route to render inside `Layout`.
-5. Verify: `npm run dev`, visit `http://localhost:3000` — page renders with Pico base styles, visible header/nav/footer.
+## 任务组 2——数据库初始化
 
-## Group 2 — Database Bootstrap
+6. 安装 `better-sqlite3` 和 `@types/better-sqlite3`
+7. 创建数据库连接模块，打开或创建 `agentclinic.db`
+8. 创建迁移模块，按文件名排序读取 `migrations/` 中的 SQL 文件，在事务中执行，并用 `_migrations` 表避免重复执行
+9. 在服务器启动时调用迁移
 
-6. Install `better-sqlite3` and `@types/better-sqlite3`.
-7. Create `src/db/index.ts` — opens (or creates) `agentclinic.db`, exports the `db` instance.
-8. Create `src/db/migrate.ts` — reads all `*.sql` files from `src/db/migrations/` in sorted order, executes each as a transaction, tracks applied migrations in a `_migrations` table to stay idempotent.
-9. Call `migrate()` at server startup in `src/index.ts`.
+## 任务组 3——智能体表与示例数据
 
-## Group 3 — Agents Table & Seed
+10. 创建 `001_create_agents.sql`，定义 `id`、`name`、`model_type`、`status`、`created_at`
+11. 创建种子脚本，用 `INSERT OR IGNORE` 写入 5–8 个虚构智能体
+12. 通过 `npm run seed` 调用种子脚本
 
-10. Create `src/db/migrations/001_create_agents.sql` — `agents` table: `id`, `name`, `model_type`, `status` (enum-like: `active`, `on_leave`, `discharged`), `created_at`.
-11. Create `src/db/seeds/agents.ts` — insert 5–8 fictional agents using `INSERT OR IGNORE`.
-12. Call seed from a `npm run seed` script (and optionally at startup in dev mode).
+## 任务组 4——病症表与示例数据
 
-## Group 4 — Ailments Table & Seed
+13. 创建 `002_create_ailments.sql`，定义 `id`、`name`、`description`
+14. 创建 `003_create_agent_ailments.sql`，用联合主键连接智能体与病症
+15. 写入 5–8 个虚构病症及简短说明
+16. 扩展种子脚本，同时写入病症和关联记录
 
-13. Create `src/db/migrations/002_create_ailments.sql` — `ailments` table: `id`, `name`, `description`.
-14. Create `src/db/migrations/003_create_agent_ailments.sql` — join table: `agent_id`, `ailment_id`, composite primary key.
-15. Create `src/db/seeds/ailments.ts` — insert 5–8 fictional ailments (e.g., "context-window claustrophobia", "prompt fatigue") with short descriptions.
-16. Extend seed script to also seed ailments and agent–ailment links.
+## 任务组 5——智能体路由
 
-## Group 5 — Agents Routes
+17. 创建智能体路由：`GET /agents` 列出全部智能体，`GET /agents/:id` 查询智能体及其病症
+18. 创建 `AgentsList` 和 `AgentDetail` 服务端 JSX 组件
+19. 注册智能体路由
+20. 在导航中添加 `/agents` 链接
 
-17. Create `src/routes/agents.ts` — Hono router with:
-    - `GET /agents` — query all agents, render `AgentsList` component.
-    - `GET /agents/:id` — query agent + joined ailments, render `AgentDetail` component.
-18. Create `src/components/AgentsList.tsx` and `src/components/AgentDetail.tsx` — server-side JSX.
-19. Register agents router in `src/index.ts`.
-20. Add nav link to `/agents` in `Layout`.
+## 任务组 6——病症路由
 
-## Group 6 — Ailments Route
+21. 创建 `GET /ailments` 路由，查询全部病症
+22. 创建 `AilmentsList` 组件
+23. 注册病症路由，并在导航中添加链接
 
-21. Create `src/routes/ailments.ts` — `GET /ailments` route, query all ailments, render `AilmentsList` component.
-22. Create `src/components/AilmentsList.tsx`.
-23. Register ailments router; add nav link in `Layout`.
+## 任务组 7——CSS 打磨
 
-## Group 7 — CSS Polish
-
-24. Use Pico's semantic `<article>` or `<table>` elements for agent list — Pico styles these automatically.
-25. Use Pico's `<article>` card pattern for agent detail page; ailments list as `<ul>`.
-26. Use Pico's `<table>` or list for ailments page.
-27. Confirm mobile layout works at 375px and desktop at 1280px — Pico handles most of this; verify no breakage in override stylesheet.
+24. 智能体列表使用 Pico 的语义化 `<article>` 或 `<table>`
+25. 智能体详情使用卡片模式，病症列表使用 `<ul>` 或表格
+26. 在 375px 和 1280px 宽度下检查布局，确认自定义样式没有破坏响应式效果

@@ -1,15 +1,14 @@
-# Changelog
+# 变更日志
 
 ## 2026-03-31
-- Fix three pre-merge issues from code review: FK enforcement, prepared statement placement, devDependencies
-- Implement Phase 2: agents and ailments pages, SQLite migrations and seed data, PicoCSS layout
-- Add Phase 2 spec: requirements, plan, and validation for Agents & Ailments
-- Revise roadmap phases for clarity and scope adjustments
-- Implement mobile-first CSS with custom properties and responsive media queries
-- Add tests for layout and components, configure Vitest
-- Implement Phase 1: Hello Hono with layout components
+- 修复代码评审发现的三个合并前问题：外键约束、预编译语句位置和开发依赖
+- 实现第二阶段：智能体和病症页面、SQLite 迁移与示例数据、PicoCSS 布局
+- 添加第二阶段规格：智能体与病症的需求、计划和验收标准
+- 为清晰度和范围调整而修订路线图
+- 使用自定义属性和响应式媒体查询实现移动优先 CSS
+- 为布局和组件添加测试，并配置 Vitest
+- 实现第一阶段：带有布局组件的 Hello Hono
 
 ## 2026-03-30
-- Add foundational project documentation and tech stack definition
-- Add foundational project documentation and tech stack definition
-- Initial project scaffold
+- 添加基础项目文档和技术栈定义
+- 初始化项目骨架

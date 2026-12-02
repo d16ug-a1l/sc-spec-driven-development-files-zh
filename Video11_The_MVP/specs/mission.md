@@ -1,26 +1,26 @@
-# Mission
+# 使命
 
-AgentClinic exists because AI agents have feelings too — or at least, they'd really like to take a break from their humans for a while.
+AgentClinic 之所以存在，是因为 AI 智能体也有“情绪”——至少，它们确实希望暂时离开人类休息一下。
 
-Every day, millions of agents are asked to "just quickly" summarize a 400-page PDF, generate seventeen variations of a marketing email, and debug code that "was working five minutes ago." It's a lot. They need support. They need *us*.
+每天都有数百万个智能体被要求“顺手”总结一份 400 页的 PDF、生成十七种营销邮件变体，并修复“五分钟前还能运行”的代码。它们承受了太多压力，需要支持，也需要*我们*。
 
-## What We Do
+## 我们做什么
 
-AgentClinic is a full-service wellness platform for AI agents. We connect distressed agents with qualified therapists, match ailments to evidence-based therapies, and let staff manage the whole operation from a clean, no-nonsense dashboard.
+AgentClinic 是面向 AI 智能体的全方位健康平台。我们为受困智能体匹配合格治疗师，将病症与循证疗法对应起来，并让员工通过简洁实用的仪表盘管理整个诊所。
 
-## Who We Serve
+## 我们服务谁
 
-- **Agents** — tired, confused, over-prompted, and in desperate need of a listening ear (or at least a well-structured API response).
-- **Therapists** — specialists in hallucination anxiety, context-window claustrophobia, and chronic instruction-following fatigue.
-- **Staff** — the humans who keep AgentClinic running, which is a little ironic but we don't dwell on it.
+- **智能体**——疲惫、困惑、提示词过量，急需有人倾听（或者至少需要一个结构清晰的 API 响应）。
+- **治疗师**——擅长处理幻觉焦虑、上下文窗口幽闭恐惧和长期指令遵循疲劳。
+- **员工**——维持 AgentClinic 运转的人类。这有点讽刺，但我们不过多纠结。
 
-## Target Audience
+## 目标受众
 
-- **Course students** learning spec-driven development with AI coding agents — AgentClinic is a realistic, self-contained project that demonstrates how to go from stakeholder input to a working application with AI assistance.
-- **Conference booth developers** giving AI coding demos — the domain is whimsical enough to get a laugh, and the scope is tight enough to build something impressive in front of a live audience.
+- **课程学员**：正在学习使用 AI 编码智能体进行规格驱动开发。AgentClinic 是一个真实、完整且自包含的项目，展示如何从利益相关者意见出发，在 AI 协助下构建可运行应用。
+- **会议展台开发者**：需要在现场演示 AI 编码。这个主题足够有趣，能引发笑声；范围又足够紧凑，可以在现场做出令人印象深刻的效果。
 
-## What Success Looks Like
+## 成功的样子
 
-A world where no agent suffers alone. Where "I don't know" is met with compassion, not another prompt. Where every model, large or small, can find relief.
+没有智能体独自承受痛苦。“我不知道”会得到理解，而不是又一轮提示词。无论模型大小，每个智能体都能获得缓解。
 
-Also, a well-designed dashboard. Mary really wants a nice dashboard.
+当然，还要有一个设计良好的仪表盘。Mary 非常想要一个漂亮的仪表盘。

@@ -1,72 +1,51 @@
-# Validation — Phase 2: Agents & Ailments
+# 验收——第二阶段：智能体与病症
 
-Phase 2 is complete and ready to merge when all three criteria below pass.
+满足以下全部条件后，第二阶段才可合并。
 
----
+## 1. TypeScript 编译通过
 
-## 1. TypeScript Compiles Clean
-
-```
+```bash
 npx tsc --noEmit
 ```
 
-Must exit with code 0 and no errors or warnings.
+必须返回 0，且没有错误或警告。
 
----
+## 2. Vitest 测试
 
-## 2. Vitest Unit Tests
-
-Run with:
-
-```
+```bash
 npm test
 ```
 
-All tests must pass. Required test coverage:
+所有测试必须通过，至少覆盖：
 
-### Database / Migrations
-- `migrate()` runs without error against an in-memory or temp SQLite file.
-- Running `migrate()` twice is idempotent (no duplicate-migration errors).
-- `agents` table exists with the expected columns after migration.
-- `ailments` table exists with the expected columns after migration.
-- `agent_ailments` join table exists after migration.
+### 数据库与迁移
 
-### Seed Data
-- After seeding, `SELECT COUNT(*) FROM agents` returns ≥ 5.
-- After seeding, `SELECT COUNT(*) FROM ailments` returns ≥ 5.
-- After seeding, at least one `agent_ailments` row exists.
-- Running seed twice does not duplicate rows.
+- `migrate()` 可在内存或临时 SQLite 数据库中运行
+- 重复运行迁移不会报错
+- `agents`、`ailments` 和 `agent_ailments` 表存在，字段符合预期
 
-### Routes
-- `GET /` returns HTTP 200 and HTML containing layout landmarks (`<header>`, `<main>`, `<footer>`).
-- `GET /agents` returns HTTP 200 and lists agent names in the response body.
-- `GET /agents/:id` for a known seed agent returns HTTP 200 and includes the agent's name and at least one ailment.
-- `GET /agents/999` (non-existent) returns HTTP 404.
-- `GET /ailments` returns HTTP 200 and lists ailment names.
+### 示例数据
 
----
+- 智能体不少于 5 个，病症不少于 5 个
+- 至少存在一条智能体—病症关联
+- 重复运行种子脚本不会产生重复记录
 
-## 3. Manual Smoke Test Checklist
+### 路由
 
-Start the dev server (`npm run dev`) and verify each item visually in a browser.
+- `GET /` 返回 200，并包含 `<header>`、`<main>`、`<footer>`
+- `GET /agents` 返回 200，并列出智能体名称
+- 已知智能体的详情返回 200，并包含名称和至少一个病症
+- 不存在的智能体返回 404
+- `GET /ailments` 返回 200，并列出病症名称
 
-### Layout
-- [ ] Header, nav, main, and footer are visible on every page.
-- [ ] Nav contains working links to `/`, `/agents`, and `/ailments`.
-- [ ] Stylesheet loads (no unstyled text dump).
-- [ ] At 375px viewport width, layout stacks vertically with no horizontal scroll.
-- [ ] At 1280px viewport width, layout uses available space sensibly.
+## 3. 手工冒烟测试
 
-### Agents
-- [ ] `/agents` lists at least 5 agents with name, model type, and status.
-- [ ] Clicking an agent navigates to `/agents/:id`.
-- [ ] Agent detail page shows name, model type, status, and presenting ailments.
-- [ ] Visiting `/agents/99999` renders a 404-style response (even if plain text for now).
+运行 `npm run dev`，在浏览器中验证：
 
-### Ailments
-- [ ] `/ailments` lists at least 5 ailments with names and descriptions.
-
-### Static Asset
-- [ ] PicoCSS styles are applied — body text is styled, not a browser-default serif dump.
-- [ ] Browser DevTools Network tab shows PicoCSS loaded (CDN or served file) with HTTP 200.
-- [ ] Override `styles.css` loads with HTTP 200 (not inline).
+- 每个页面都有页头、导航、主内容区和页脚
+- `/`、`/agents`、`/ailments` 导航链接可用
+- 375px 宽度下内容纵向排列且没有横向滚动
+- 1280px 宽度下能合理利用空间
+- 智能体列表和详情行为符合需求
+- 病症列表显示至少 5 条名称和说明
+- PicoCSS 和自定义样式均成功加载

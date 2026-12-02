@@ -1,49 +1,45 @@
-# Tech Stack
+# 技术栈
 
-AgentClinic is a server-side TypeScript application. All rendering happens on the server; the browser receives plain HTML that works well and looks good.
+AgentClinic 是一个服务端 TypeScript 应用。所有内容都在服务器渲染，浏览器只接收普通 HTML。
 
-## Core
+## 核心技术
 
-| Layer | Choice | Rationale |
+| 层次 | 选择 | 理由 |
 |---|---|---|
-| Language | TypeScript | Type safety end-to-end; satisfies Mary's requirement |
-| Runtime | Node.js | Stable, well-supported, vast ecosystem |
-| Server framework | **Hono** | Lightweight, TypeScript-first, fast, excellent DX; routes and middleware feel natural |
-| Templating | Hono JSX (server-side) | JSX without React overhead; components are just functions |
-| CSS | Plain CSS + CSS custom properties | No build step required; mobile-first responsive layout; Steve gets a modern, attractive result on any device |
+| 语言 | TypeScript | 端到端类型安全，满足 Mary 的要求 |
+| 运行时 | Node.js | 稳定、支持完善、生态丰富 |
+| 服务端框架 | **Hono** | 轻量、TypeScript 优先、开发体验好 |
+| 模板 | Hono JSX（服务端） | 组件就是函数，无需 React |
+| CSS | 原生 CSS + CSS 自定义属性 | 无构建步骤，采用移动优先响应式布局 |
 
-## Recommended: Hono
+## 为什么选择 Hono
 
-[Hono](https://hono.dev) is chosen over Express/Fastify because:
+- 原生 TypeScript 支持，无需额外配置
+- 内置服务端 JSX 渲染器
+- 中间件简单且可组合
+- 可跨 Node、Deno、Bun 和边缘运行时
 
-- First-class TypeScript with zero config
-- Built-in JSX renderer for server-side HTML
-- Middleware model is simple and composable
-- Runs on Node, Deno, Bun, and edge runtimes without changes
+## 数据
 
-## Data
+- 使用 **SQLite**（通过 `better-sqlite3`）：简单、嵌入式、无需基础设施
+- 使用原生 SQL 文件管理迁移，初期不引入 ORM
 
-- **SQLite** (via `better-sqlite3`) for local development and early production — simple, embedded, no infrastructure
-- Migrations via plain SQL files; no ORM to start
+## 测试
 
-## Testing
+- **Vitest**：快速且原生支持 TypeScript
+- 测试可以放在源码旁，或统一放在 `tests/` 目录
+- 通过 `npm test` 运行，合并前必须通过 CI
 
-- **Vitest** — fast, TypeScript-native, compatible with the rest of the stack
-- Tests live alongside source files or in a `tests/` directory
-- Run via `npm test`; CI must pass before merge
+## 工具
 
-## Tooling
+- `tsx` 用于开发，`tsc` 用于生产构建，`prettier` 用于格式化
 
-- `tsx` for development (run TypeScript directly, no build step needed)
-- `tsc` for production builds
-- `prettier` for formatting
+## CSS 策略
 
-## CSS Approach
+所有 CSS 采用移动优先：基础样式面向小屏，`min-width` 媒体查询逐步增强大屏。CSS 自定义属性统一管理间距、颜色和尺寸；应用只需加载一份平面样式表，无 CSS 框架或构建步骤。
 
-All CSS is mobile-first: base styles target small screens and `min-width` media queries progressively enhance for larger viewports. CSS custom properties hold spacing, color, and sizing tokens so values stay consistent across breakpoints. No CSS framework or build step — the browser receives a single flat stylesheet.
+## 不采用的方案
 
-## What We Are Not Using
-
-- No React, Vue, or Svelte — server-side rendering keeps the stack simple
-- No ORM — SQL is sufficient at this scale
-- No Docker — not yet; that's a later phase concern
+- 不使用 React、Vue 或 Svelte
+- 不使用 ORM
+- 暂不使用 Docker

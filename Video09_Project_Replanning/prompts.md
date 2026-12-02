@@ -1,33 +1,33 @@
-# Lesson 08 — Prompts
+# 第 08 课 — 提示词
 
-## Prompt 1
+## 提示词 1
 
-Update this tech-stack.md to capture that we want to use Vitest tests for validation and write a script in package.json.
+更新 tech-stack.md，明确我们希望使用 Vitest 测试进行验证，并在 package.json 中编写一个脚本。
 
-## Prompt 2
+## 提示词 2
 
-Update existing specs and code to reflect these testing changes.
+更新现有规格和代码，以反映这些测试相关的变更。
 
-## Prompt 3
+## 提示词 3
 
-Write a new test suite using the specified testing framework.
+使用指定的测试框架编写一个新的测试套件。
 
-## Prompt 4
+## 提示词 4
 
-The product's web UI should follow responsive design. Update the product specs and all feature specs to reflect this, as well as any code.
+产品的 Web UI 应遵循响应式设计。请更新产品规格和所有功能规格，并更新相关代码，以反映这一要求。
 
-## Prompt 5
+## 提示词 5
 
-I want to keep a CHANGELOG.md in the project root, with headings for dates. If no changelog, examine git commits and add bullets for each date. Then, as we work, we will manually invoke this skill before merging. Help me write a skill for this.
+我希望在项目根目录维护 `CHANGELOG.md`，并按日期添加标题。如果尚无变更日志，请检查 Git 提交历史，并为每个日期添加相应的条目。之后在开发过程中，我们会在合并前手动调用这个技能。请帮我为此编写一个技能。
 
-## Prompt 6
+## 提示词 6
 
-Use your changelog skill to update the changelog.
+使用你的 changelog 技能更新变更日志。
 
-## Prompt 7
+## 提示词 7
 
-Commit this, switch to main, and merge this branch, then delete it.
+提交本次工作，切换到 `main`，合并此分支，然后删除该分支。
 
-## Prompt 8
+## 提示词 8
 
-Go to the roadmap.md and combine phases 2-3-4-5 into a new phase 2.
+找到 roadmap.md，将阶段 2、3、4、5 合并为一个新的阶段 2。

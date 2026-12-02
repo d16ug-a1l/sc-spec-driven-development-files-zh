@@ -37,14 +37,14 @@ export function appointmentsRouter(db: Database.Database) {
     const time = String(body.time ?? "").trim();
 
     const errors: Record<string, string> = {};
-    if (!therapist_name) errors.therapist_name = "Therapist name is required.";
-    if (!date) errors.date = "Date is required.";
-    if (!time) errors.time = "Time is required.";
+    if (!therapist_name) errors.therapist_name = "请输入治疗师姓名。";
+    if (!date) errors.date = "请选择日期。";
+    if (!time) errors.time = "请选择时间。";
 
     if (Object.keys(errors).length === 0) {
       const scheduled_at = `${date}T${time}:00`;
       if (new Date(scheduled_at) <= new Date()) {
-        errors.general = "Appointment must be scheduled in the future.";
+        errors.general = "预约时间必须晚于当前时间。";
       }
     }
 

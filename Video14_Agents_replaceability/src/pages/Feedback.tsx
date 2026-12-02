@@ -12,10 +12,10 @@ type Props = {
 
 export const FeedbackPage: FC<Props> = ({ items, errors, values }) => (
   <Layout>
-    <h1>Feedback</h1>
-    <p>Share your experience with the clinic. All agents and curious humans welcome.</p>
+    <h1>反馈</h1>
+    <p>分享你在诊所的体验。所有智能体和好奇的人类都欢迎。</p>
     <FeedbackForm errors={errors} values={values} />
-    <h2>What Others Have Said</h2>
+    <h2>其他人的反馈</h2>
     <FeedbackList items={items} />
   </Layout>
 );

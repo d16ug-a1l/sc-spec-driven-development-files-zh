@@ -1,21 +1,21 @@
-# Lesson 12 — Prompts
+# 第 12 课 — 提示词
 
-## Prompt 1
+## 提示词 1
 
-I want to stop repeating the feature spec prompt. Use your skill creator to help me write a "feature spec" local skill. Here is the previous prompt:
+我不想再重复输入功能规格提示词。请使用你的 skill creator 帮我编写一个名为“feature spec”的本地技能。以下是之前的提示词：
 
-Find the next phase on specs/roadmap.md and make a branch, ask me about the feature spec.
-Create:
- - A new directory YYYY-MM-DD-feature-name under specs for this feature work
- - In there:
-  - `plan.md` as a series of numbered task groups.
-  - `requirements.md` for the scope, decisions, context
-  - `validation.md` for how to know the implementation succeeded and can be merged
+在 specs/roadmap.md 中找到下一阶段并创建一个分支，然后就功能规格向我提问。
+创建：
+ - 在 specs 下为此功能工作新建一个 `YYYY-MM-DD-feature-name` 目录
+ - 在该目录中创建：
+  - `plan.md`，以一系列编号任务组的形式编写。
+  - `requirements.md`，用于说明范围、决策和背景。
+  - `validation.md`，用于说明如何判断实现已成功并可合并。
 
-Refer to specs/mission.md and specs/tech-stack.md for guidance.
+请参考 specs/mission.md 和 specs/tech-stack.md 获取指导。
 
-Important: You *must* use your AskUserQuestion tool, grouped on these 3, before writing to disk.
+重要：在写入磁盘之前，你*必须*使用 AskUserQuestion 工具，就这 3 项分组向我提问。
 
-## Prompt 2
+## 提示词 2
 
-Use your feature-spec skill to work on the next roadmap feature.
+使用你的 feature-spec 技能处理路线图中的下一个功能。

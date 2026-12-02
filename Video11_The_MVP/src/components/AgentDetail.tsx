@@ -1,6 +1,7 @@
 import { FC } from "hono/jsx";
 import { Layout } from "./Layout";
 import type { Agent, Ailment } from "../db/types";
+import { statusLabel } from "../status";
 
 type AgentDetailProps = { agent: Agent; ailments: Ailment[] };
 
@@ -14,14 +15,14 @@ export const AgentDetail: FC<AgentDetailProps> = ({
         <h1>{agent.name}</h1>
       </header>
       <p>
-        <strong>Model:</strong> {agent.model_type}
+        <strong>模型：</strong> {agent.model_type}
       </p>
       <p>
-        <strong>Status:</strong> {agent.status.replace("_", " ")}
+        <strong>状态：</strong> {statusLabel(agent.status)}
       </p>
       {ailments.length > 0 && (
         <>
-          <h2>Presenting Complaints</h2>
+          <h2>主诉</h2>
           <ul>
             {ailments.map((a) => (
               <li key={a.id}>
@@ -33,7 +34,7 @@ export const AgentDetail: FC<AgentDetailProps> = ({
       )}
     </article>
     <p>
-      <a href="/agents">← Back to agents</a>
+      <a href="/agents">← 返回智能体列表</a>
     </p>
   </Layout>
 );

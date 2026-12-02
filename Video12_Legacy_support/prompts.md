@@ -1,18 +1,18 @@
-# Lesson 11 — Prompts
+# 第 11 课 — 提示词
 
-## Prompt 1
+## 提示词 1
 
-We have an AgentClinic project, a place for AI agents to get relief from their humans.
+我们有一个 AgentClinic 项目，这是一个让 AI 智能体摆脱人类困扰、获得疗愈的地方。
 
-Look in README.md for input from stakeholders. Make a constitution in a specs directory:
+请查看 README.md 中来自利益相关者的意见。在 specs 目录中创建一个章程：
 - `mission.md`
 - `tech-stack.md`
-- `roadmap.md` should be based on the TODO.md for high-level implementation order, in very small phases of work.
+- `roadmap.md` 应基于 TODO.md，用非常小的工作阶段描述高层级的实现顺序。
 
-Interview me about mission, target audience, tech stack gaps.
+就使命、目标受众和技术栈缺口对我进行访谈。
 
-Important: You *must* use your AskUserQuestion tool, grouped on these 3, before writing to disk.
+重要：在写入磁盘之前，你*必须*使用 AskUserQuestion 工具，就这 3 项分组向我提问。
 
-## Prompt 2
+## 提示词 2
 
-Implement the plan.
+实现此计划。

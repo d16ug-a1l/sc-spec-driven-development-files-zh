@@ -1,50 +1,56 @@
-# Requirements — MVP (Phases 3–7)
+# 需求——MVP（阶段 3–7）
 
-## Scope
+## 范围
 
-The MVP delivers a fully functional AgentClinic: therapies catalog, appointment booking, staff dashboard, and a polished, hardened application ready for demo use. Phases 1 and 2 are already complete and merged.
+MVP 交付功能完整的 AgentClinic：疗法目录、预约、员工仪表盘，以及适合演示的打磨和加固。阶段 1–2 已完成并合并。
 
-## Phases Included
+## 包含的功能
 
-### Phase 3 — Therapies Catalog
-- `therapies` table and seed data (evidence-based fictional therapies).
-- `/therapies` list page.
-- Many-to-many mapping: ailments → recommended therapies (join table `ailment_therapies`).
-- Ailment detail (or list) surfaces recommended therapies.
+### 阶段 3——疗法目录
 
-### Phase 4 — Appointment Booking
-- `appointments` table: `agent_id`, `therapist` (name/text), `datetime`, `status` (`pending`, `confirmed`, `cancelled`).
-- Booking form on the agent detail page (`/agents/:id`).
-- Server-side validation (required fields, valid datetime).
-- Confirmation page after successful booking.
+- `therapies` 表和示例数据
+- `/therapies` 列表页面
+- `ailment_therapies` 建立病症与推荐疗法的多对多关系
+- 在病症页面展示推荐疗法
 
-### Phase 5 — Staff Dashboard
-- `GET /dashboard` — summary counts: total agents, open appointments, ailments currently in-flight.
-- Simple table views for staff to browse and manage records.
-- Satisfies the "Mary wants a nice dashboard" requirement from the mission.
+### 阶段 4——预约
 
-### Phase 6 — Polish & Accessibility
-- Responsive layout audit across all pages added in Phases 3–5.
-- Semantic HTML audit (landmarks, headings, lists).
-- Keyboard navigation and visible focus styles on all interactive elements.
+- `appointments` 表：智能体、治疗师、日期时间、状态
+- 从智能体详情页进入预约表单
+- 服务端校验必填字段和有效时间
+- 预约成功后的确认页面
 
-### Phase 7 — Hardening
-- Error pages: 404 (not found) and 500 (internal server error).
-- Input sanitization on all forms (appointment booking).
-- Basic logging middleware (request method, path, status code, duration).
+### 阶段 5——员工仪表盘
 
-## Decisions
+- `GET /dashboard` 显示智能体总数、待处理预约和进行中病症
+- 用简单表格帮助员工浏览记录
+- 满足使命中 Mary 对仪表盘的要求
 
-- Follow the patterns established in Phase 2: migrations as plain `.sql` files, seeds as idempotent TypeScript scripts, routes as Hono routers, components as server-side JSX.
-- No new dependencies beyond what Phase 2 introduced unless strictly necessary.
-- CSS continues to use PicoCSS + a supplemental `styles.css`; no new CSS framework.
-- Therapist is a plain text field on `appointments` for MVP — no separate `therapists` table.
-- All phases are implemented on the single `mvp` branch; each phase is a discrete, reviewable commit group.
+### 阶段 6——打磨与无障碍
 
-## Context
+- 检查所有新页面的响应式布局
+- 检查语义化 HTML、标题层级和列表结构
+- 支持键盘导航并提供焦点样式
 
-See `specs/mission.md` for domain context, `specs/tech-stack.md` for stack constraints, and `specs/2026-03-31-agents-ailments/` for the patterns this MVP extends.
+### 阶段 7——加固
 
-## Out of Scope
-- Auth, email notifications, therapist profiles, reporting (future phases per roadmap).
-- Docker or deployment configuration.
+- 404 和 500 错误页面
+- 清理所有预约表单输入
+- 记录请求方法、路径、状态码和耗时
+
+## 决策
+
+- 沿用第二阶段模式：原生 SQL 迁移、幂等种子脚本、Hono 路由和服务端 JSX 组件
+- 除必要情况外不增加依赖
+- 继续使用 PicoCSS 和补充样式表
+- MVP 中治疗师只是预约表中的文本字段，不单独建表
+- 全部阶段在同一个 `mvp` 分支实现，并按阶段提交
+
+## 背景
+
+请参阅 `specs/mission.md`、`specs/tech-stack.md` 和 `specs/2026-03-31-agents-ailments/`。
+
+## 不在范围内
+
+- 身份验证、邮件通知、治疗师档案和报表
+- Docker 或部署配置

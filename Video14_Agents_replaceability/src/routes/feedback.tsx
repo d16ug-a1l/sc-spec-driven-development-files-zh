@@ -24,12 +24,12 @@ export function feedbackRouter(db: Database.Database) {
     const rating = Number(ratingRaw);
 
     const errors: Record<string, string> = {};
-    if (!name) errors.name = "Agent ID is required.";
-    if (!message) errors.message = "Experience description is required.";
+    if (!name) errors.name = "请输入智能体 ID。";
+    if (!message) errors.message = "请描述你的体验。";
     if (!ratingRaw) {
-      errors.rating = "Session rating is required.";
+      errors.rating = "请填写本次治疗评分。";
     } else if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-      errors.rating = "Rating must be a whole number between 1 and 5.";
+      errors.rating = "评分必须是 1 到 5 之间的整数。";
     }
 
     if (Object.keys(errors).length > 0) {

@@ -5,10 +5,10 @@ export const ServerError: FC = () => (
   <Layout>
     <article>
       <header>
-        <h1>Something Went Wrong</h1>
+        <h1>出了点问题</h1>
       </header>
-      <p>An unexpected error occurred. Please try again later.</p>
-      <a href="/">← Return home</a>
+      <p>发生了意外错误，请稍后重试。</p>
+      <a href="/">← 返回首页</a>
     </article>
   </Layout>
 );

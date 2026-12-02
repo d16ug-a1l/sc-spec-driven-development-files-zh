@@ -1,5 +1,12 @@
-/* Project-specific overrides on top of PicoCSS */
+/* 在 PicoCSS 之上的项目自定义样式 */
 
 :root {
-  --pico-font-family-sans-serif: system-ui, sans-serif;
+  --pico-font-family-sans-serif: system-ui, "Noto Sans SC", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --pico-line-height: 1.7;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pico-primary);
+  outline-offset: 2px;
 }

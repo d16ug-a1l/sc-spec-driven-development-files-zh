@@ -1,7 +1,7 @@
 # AgentClinic
 
-## Input from stakeholders
+## 利益相关者意见
 
-- Mary in engineering wants a reliable site with a popular stack based on TypeScript, giving agents and staff a dashboard for easy access.
-- Susan in product has a set of features about agents and their ailments, therapies, and booking appointments.
-- Steve in marketing wants an attractive site that works well with a modern browser.
+- 工程团队的 Mary 希望使用流行的 TypeScript 技术栈构建可靠站点，并提供方便智能体和员工使用的仪表盘。
+- 产品团队的 Susan 提出了智能体、病症、疗法和预约等一系列功能。
+- 市场团队的 Steve 希望站点美观，并能在现代浏览器中顺畅使用。

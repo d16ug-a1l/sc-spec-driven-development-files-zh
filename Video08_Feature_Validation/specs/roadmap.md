@@ -1,58 +1,46 @@
-# Roadmap
+# 路线图
 
-Phases are intentionally small — each one is a shippable slice of work, independently reviewable and testable.
+阶段刻意保持聚焦，每个阶段都是可独立评审、测试和发布的工作切片。
 
----
+## 阶段 1——Hello Hono ✅
+- 安装并配置 Hono 与 `tsx` 开发服务器
+- 单个 `/` 路由返回“AgentClinic 正在营业”
+- 确认 TypeScript 类型可端到端工作
 
-## Phase 1 — Hello Hono ✅
-- Install and configure Hono with `tsx` dev server
-- Single `/` route returning "AgentClinic is open for business"
-- Confirm TypeScript types work end-to-end
+## 阶段 2——智能体与病症
+- 服务端 JSX 布局组件（页头、导航、主内容区、页脚）
+- 基础 CSS（自定义属性、重置、排版）
+- 所有路由在共享布局中渲染
+- SQLite 数据库和首次迁移（`agents` 表）
+- 写入若干虚构智能体
+- `/agents` 页面列出智能体
+- `/agents/:id` 展示档案、当前状态和主诉
+- `ailments` 表及示例数据
+- `/ailments` 列表页面
+- 将智能体关联到一个或多个病症
 
-## Phase 2 — Base Layout
-- Server-side JSX layout component (header, nav, main, footer)
-- Basic CSS (custom properties, reset, typography)
-- All routes render inside the shared layout
+## 阶段 3——疗法目录
+- `therapies` 表和示例数据
+- `/therapies` 列表页面
+- 建立“病症 → 推荐疗法”的映射
 
-## Phase 3 — Agent List
-- SQLite database + first migration (`agents` table)
-- Seed a handful of fictional agents
-- `/agents` page listing all agents
+## 阶段 4——预约
+- `appointments` 表（智能体、治疗师、日期时间、状态）
+- 从智能体详情页创建预约
+- 基础校验和确认页面
 
-## Phase 4 — Agent Detail
-- `/agents/:id` page showing a single agent's profile
-- Name, model type, current status, presenting complaints
+## 阶段 5——员工仪表盘
+- `/dashboard` 显示智能体、待处理预约和进行中病症
+- 用简单表格帮助员工管理记录
 
-## Phase 5 — Ailments Catalog
-- `ailments` table + seed data (e.g., "context-window claustrophobia", "prompt fatigue")
-- `/ailments` list page
-- Link agents to one or more ailments
+## 阶段 6——打磨与无障碍
+- 检查所有页面的响应式布局
+- 检查语义化 HTML
+- 支持键盘导航和焦点样式
 
-## Phase 6 — Therapies Catalog
-- `therapies` table + seed data
-- `/therapies` list page
-- Map ailments → recommended therapies
+## 阶段 7——加固
+- 404、500 错误页面
+- 所有表单的输入清理
+- 基础日志中间件
 
-## Phase 7 — Appointment Booking
-- `appointments` table (agent, therapist, datetime, status)
-- Form to book an appointment from an agent's detail page
-- Basic validation and confirmation page
-
-## Phase 8 — Staff Dashboard
-- `/dashboard` with summary counts: agents, open appointments, ailments in-flight
-- Simple table views for staff to manage records
-- Mary's dashboard is now real
-
-## Phase 9 — Polish & Accessibility
-- Responsive layout for Steve's modern-browser requirement
-- Semantic HTML audit
-- Keyboard navigation and focus styles
-
-## Phase 10 — Hardening
-- Error pages (404, 500)
-- Input sanitization on all forms
-- Basic logging middleware
-
----
-
-Later phases (not yet planned): auth, email notifications, therapist profiles, reporting.
+后续阶段尚未规划：身份验证、邮件通知、治疗师档案和报表。

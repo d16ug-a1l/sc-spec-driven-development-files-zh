@@ -1,5 +1,5 @@
-# Lesson 06 — Prompts
+# 第 06 课 — 提示词
 
-## Prompt 1
+## 提示词 1
 
-Implement the remaining task groups.
+实现其余的任务组。

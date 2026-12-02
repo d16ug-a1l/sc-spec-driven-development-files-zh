@@ -6,12 +6,12 @@ type TherapiesListProps = { therapies: Therapy[] };
 
 export const TherapiesList: FC<TherapiesListProps> = ({ therapies }) => (
   <Layout>
-    <h1>Therapies</h1>
+    <h1>疗法</h1>
     <table>
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Description</th>
+          <th>名称</th>
+          <th>说明</th>
         </tr>
       </thead>
       <tbody>

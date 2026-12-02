@@ -9,163 +9,81 @@ function freshDb() {
   return db;
 }
 
-describe("migrate", () => {
-  it("runs without error on a fresh database", () => {
+describe("迁移", () => {
+  it("可在新数据库上运行", () => {
     expect(() => freshDb()).not.toThrow();
   });
 
-  it("is idempotent — running twice does not error", () => {
+  it("重复运行不会报错", () => {
     const db = freshDb();
     expect(() => migrate(db)).not.toThrow();
   });
 
-  it("creates the agents table", () => {
-    const db = freshDb();
-    const row = db
-      .prepare(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name='agents'"
-      )
-      .get();
-    expect(row).toBeDefined();
-  });
-
-  it("creates the ailments table", () => {
-    const db = freshDb();
-    const row = db
-      .prepare(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name='ailments'"
-      )
-      .get();
-    expect(row).toBeDefined();
-  });
-
-  it("creates the agent_ailments join table", () => {
-    const db = freshDb();
-    const row = db
-      .prepare(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name='agent_ailments'"
-      )
-      .get();
-    expect(row).toBeDefined();
-  });
-
-  it("creates the therapies table", () => {
-    const db = freshDb();
-    const row = db
-      .prepare(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name='therapies'"
-      )
-      .get();
-    expect(row).toBeDefined();
-  });
-
-  it("creates the ailment_therapies join table", () => {
-    const db = freshDb();
-    const row = db
-      .prepare(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name='ailment_therapies'"
-      )
-      .get();
-    expect(row).toBeDefined();
-  });
-
-  it("creates the appointments table", () => {
-    const db = freshDb();
-    const row = db
-      .prepare(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name='appointments'"
-      )
-      .get();
-    expect(row).toBeDefined();
-  });
+  it.each(["agents", "ailments", "agent_ailments", "therapies", "ailment_therapies", "appointments"])(
+    "创建 %s 表",
+    (table) => {
+      const db = freshDb();
+      const row = db
+        .prepare(
+          "SELECT name FROM sqlite_master WHERE type='table' AND name=?"
+        )
+        .get(table);
+      expect(row).toBeDefined();
+    }
+  );
 });
 
-describe("seed", () => {
-  it("inserts at least 5 agents", () => {
+describe("示例数据", () => {
+  it("智能体和病症各不少于 5 条", () => {
     const db = freshDb();
     seed(db);
-    const { count } = db
-      .prepare("SELECT COUNT(*) as count FROM agents")
-      .get() as { count: number };
-    expect(count).toBeGreaterThanOrEqual(5);
-  });
-
-  it("inserts at least 5 ailments", () => {
-    const db = freshDb();
-    seed(db);
-    const { count } = db
+    const agents = db.prepare("SELECT COUNT(*) as count FROM agents").get() as {
+      count: number;
+    };
+    const ailments = db
       .prepare("SELECT COUNT(*) as count FROM ailments")
       .get() as { count: number };
-    expect(count).toBeGreaterThanOrEqual(5);
+    expect(agents.count).toBeGreaterThanOrEqual(5);
+    expect(ailments.count).toBeGreaterThanOrEqual(5);
   });
 
-  it("creates at least one agent-ailment link", () => {
+  it("创建智能体—病症和病症—疗法关联", () => {
     const db = freshDb();
     seed(db);
-    const { count } = db
+    const agentLinks = db
       .prepare("SELECT COUNT(*) as count FROM agent_ailments")
       .get() as { count: number };
-    expect(count).toBeGreaterThan(0);
-  });
-
-  it("inserts at least 5 therapies", () => {
-    const db = freshDb();
-    seed(db);
-    const { count } = db
-      .prepare("SELECT COUNT(*) as count FROM therapies")
-      .get() as { count: number };
-    expect(count).toBeGreaterThanOrEqual(5);
-  });
-
-  it("creates at least one ailment-therapy link", () => {
-    const db = freshDb();
-    seed(db);
-    const { count } = db
+    const therapyLinks = db
       .prepare("SELECT COUNT(*) as count FROM ailment_therapies")
       .get() as { count: number };
-    expect(count).toBeGreaterThan(0);
+    expect(agentLinks.count).toBeGreaterThan(0);
+    expect(therapyLinks.count).toBeGreaterThan(0);
   });
 
-  it("inserts at least 2 appointments", () => {
+  it("疗法和预约数据充足", () => {
     const db = freshDb();
     seed(db);
-    const { count } = db
+    const therapies = db
+      .prepare("SELECT COUNT(*) as count FROM therapies")
+      .get() as { count: number };
+    const appointments = db
       .prepare("SELECT COUNT(*) as count FROM appointments")
       .get() as { count: number };
-    expect(count).toBeGreaterThanOrEqual(2);
+    expect(therapies.count).toBeGreaterThanOrEqual(5);
+    expect(appointments.count).toBeGreaterThanOrEqual(2);
   });
 
-  it("is idempotent — seeding twice does not duplicate rows", () => {
+  it("重复写入不会产生重复记录", () => {
     const db = freshDb();
     seed(db);
-    const first = (
-      db.prepare("SELECT COUNT(*) as count FROM agents").get() as {
-        count: number;
-      }
-    ).count;
+    const count = () =>
+      (
+        db.prepare("SELECT COUNT(*) as count FROM agents").get() as {
+          count: number;
+        }
+      ).count;
+    const first = count();
     seed(db);
-    const second = (
-      db.prepare("SELECT COUNT(*) as count FROM agents").get() as {
-        count: number;
-      }
-    ).count;
-    expect(second).toBe(first);
-  });
-
-  it("is idempotent for therapies — seeding twice does not duplicate rows", () => {
-    const db = freshDb();
-    seed(db);
-    const first = (
-      db.prepare("SELECT COUNT(*) as count FROM therapies").get() as {
-        count: number;
-      }
-    ).count;
-    seed(db);
-    const second = (
-      db.prepare("SELECT COUNT(*) as count FROM therapies").get() as {
-        count: number;
-      }
-    ).count;
-    expect(second).toBe(first);
+    expect(count()).toBe(first);
   });
 });

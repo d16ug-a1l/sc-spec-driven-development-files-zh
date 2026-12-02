@@ -6,12 +6,12 @@ type AilmentsListProps = { ailments: Ailment[] };
 
 export const AilmentsList: FC<AilmentsListProps> = ({ ailments }) => (
   <Layout>
-    <h1>Ailments</h1>
+    <h1>病症</h1>
     <table>
       <thead>
         <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Description</th>
+          <th scope="col">名称</th>
+          <th scope="col">说明</th>
         </tr>
       </thead>
       <tbody>

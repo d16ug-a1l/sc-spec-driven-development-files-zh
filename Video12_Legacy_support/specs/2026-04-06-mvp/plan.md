@@ -1,75 +1,69 @@
-# Plan — MVP (Phases 3–7)
+# 计划——MVP（阶段 3–7）
 
-Numbered task groups in implementation order. Each group is independently reviewable and maps to one roadmap phase.
+任务组按实现顺序排列，每组对应一个路线图阶段并可独立评审。
 
----
+## 阶段 3——疗法目录
 
-## Phase 3 — Therapies Catalog
+### 任务组 1——疗法数据
 
-### Group 1 — Therapies Table & Seed
-1. Create `src/db/migrations/004_create_therapies.sql` — `therapies` table: `id`, `name`, `description`.
-2. Create `src/db/migrations/005_create_ailment_therapies.sql` — join table: `ailment_id`, `therapist_id`, composite primary key.
-3. Create `src/db/seeds/therapies.ts` — insert 5–8 fictional therapies (e.g., "Prompt Detox", "Context Compression Therapy") using `INSERT OR IGNORE`.
-4. Extend seed runner to include therapies and ailment–therapy links.
+1. 创建 `therapies` 表迁移，字段为 `id`、`name`、`description`
+2. 创建 `ailment_therapies` 连接表，用联合主键关联病症和疗法
+3. 写入 5–8 个虚构疗法，例如“提示词脱敏”和“上下文压缩治疗”
+4. 扩展种子脚本，同时写入疗法及病症—疗法关联
 
-### Group 2 — Therapies Route & Component
-5. Create `src/routes/therapies.ts` — `GET /therapies` route, query all therapies, render `TherapiesList` component.
-6. Create `src/components/TherapiesList.tsx` — server-side JSX list of therapies with name and description.
-7. Register therapies router in `src/index.ts`; add `/therapies` nav link in `Layout`.
-8. Update ailment detail or list to surface recommended therapies for each ailment.
+### 任务组 2——疗法页面
 
----
+5. 创建 `GET /therapies` 路由和 `TherapiesList` 组件
+6. 注册路由，并在布局导航中加入 `/therapies`
+7. 在病症列表或详情中展示推荐疗法
 
-## Phase 4 — Appointment Booking
+## 阶段 4——预约
 
-### Group 3 — Appointments Table
-9. Create `src/db/migrations/006_create_appointments.sql` — `appointments` table: `id`, `agent_id` (FK), `therapist` (text), `datetime` (text/ISO8601), `status` (default `pending`), `created_at`.
+### 任务组 3——预约表
 
-### Group 4 — Booking Form & Confirmation
-10. Create `src/routes/appointments.ts` — Hono router with:
-    - `GET /appointments/new?agentId=:id` — render booking form pre-filled with agent.
-    - `POST /appointments` — validate inputs, insert row, redirect to confirmation.
-    - `GET /appointments/:id/confirmation` — render confirmation page.
-11. Create `src/components/AppointmentForm.tsx` and `src/components/AppointmentConfirmation.tsx`.
-12. Add "Book Appointment" link/button to `AgentDetail` component.
-13. Register appointments router in `src/index.ts`.
+8. 创建 `appointments` 表，包含 `id`、`agent_id`、`therapist`、`datetime`、`status` 和 `created_at`
 
-### Group 5 — Server-side Validation
-14. Validate required fields (`agentId`, `therapist`, `datetime`) and return form with error messages on failure.
-15. Sanitize `therapist` and `datetime` inputs (strip HTML, trim whitespace).
+### 任务组 4——预约表单与确认
 
----
+9. 创建预约路由：显示表单、处理 POST、跳转并显示确认页面
+10. 创建 `AppointmentForm` 和 `AppointmentConfirmation`
+11. 在智能体详情页添加“预约治疗”按钮
+12. 注册预约路由
 
-## Phase 5 — Staff Dashboard
+### 任务组 5——服务端校验
 
-### Group 6 — Dashboard Route & Component
-16. Create `src/routes/dashboard.ts` — `GET /dashboard`:
-    - Query count of agents, open appointments (`status = 'pending'`), and distinct ailments linked to active agents.
-    - Render `Dashboard` component with summary cards and table views.
-17. Create `src/components/Dashboard.tsx` — summary count cards + tables for recent agents and open appointments.
-18. Register dashboard router; add `/dashboard` nav link in `Layout`.
+13. 校验智能体、治疗师和日期时间等必填字段
+14. 清理治疗师和日期时间输入，去除 HTML 和首尾空白
 
----
+## 阶段 5——员工仪表盘
 
-## Phase 6 — Polish & Accessibility
+### 任务组 6——仪表盘
 
-### Group 7 — Responsive Layout Audit
-19. Review every page added in Phases 3–5 at 375px and 1280px viewports.
-20. Ensure no horizontal scroll at 375px; content stacks sensibly.
+15. 创建 `GET /dashboard`，统计智能体、待处理预约，以及活跃智能体关联的不同病症
+16. 创建带统计卡片和表格的 `Dashboard`
+17. 注册路由，并在导航中加入 `/dashboard`
 
-### Group 8 — Semantic HTML & Keyboard Navigation
-21. Audit all new pages for proper landmark roles (`<header>`, `<nav>`, `<main>`, `<footer>`), heading hierarchy, and list markup.
-22. Add visible `:focus` styles to all interactive elements (links, buttons, form inputs) in `styles.css`.
-23. Verify tab order is logical on the booking form.
+## 阶段 6——打磨与无障碍
 
----
+### 任务组 7——响应式检查
 
-## Phase 7 — Hardening
+18. 在 375px 和 1280px 宽度下检查阶段 3–5 的页面
+19. 确保小屏没有横向滚动，内容层次合理
 
-### Group 9 — Error Pages
-24. Create a 404 handler in `src/index.ts` (Hono `app.notFound`) — render a styled `NotFound` JSX component.
-25. Create a 500 handler (`app.onError`) — render a styled `ServerError` JSX component; log the error.
+### 任务组 8——语义化与键盘操作
 
-### Group 10 — Logging Middleware
-26. Create `src/middleware/logger.ts` — Hono middleware that logs method, path, status code, and response time to stdout.
-27. Register logger middleware before all routes in `src/index.ts`.
+20. 检查所有页面的地标元素、标题层级和列表语义
+21. 为链接、按钮和表单控件添加可见的 `:focus` 样式
+22. 确认预约表单的 Tab 顺序合理
+
+## 阶段 7——加固
+
+### 任务组 9——错误页面
+
+23. 使用 `app.notFound` 处理 404，并渲染 `NotFound`
+24. 使用 `app.onError` 处理 500，记录错误并渲染 `ServerError`
+
+### 任务组 10——日志中间件
+
+25. 创建记录方法、路径、状态码和响应时间的中间件
+26. 在所有路由前注册日志中间件

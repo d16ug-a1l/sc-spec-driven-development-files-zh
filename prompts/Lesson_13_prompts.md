@@ -1,5 +1,5 @@
-# Lesson 13 — Prompts
+# 第 13 课 — 提示词
 
-## Prompt 1
+## 提示词 1
 
-What parts of our code need more tests?
+我们的代码中哪些部分需要更多测试？

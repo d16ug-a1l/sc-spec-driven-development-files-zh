@@ -17,13 +17,13 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  font-family: system-ui, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
   color: var(--color-text);
   background: #fff;
 }
 
-/* Mobile-first: compact padding on small screens */
+/* 移动优先：小屏使用更紧凑的间距 */
 header {
   padding: var(--space-sm) var(--space-md);
   border-bottom: 1px solid var(--color-border);
@@ -49,7 +49,7 @@ footer {
   color: var(--color-subtle);
 }
 
-/* Tablet and up */
+/* 平板及更大屏幕 */
 @media (min-width: 640px) {
   header {
     padding: var(--space-md) var(--space-xl);

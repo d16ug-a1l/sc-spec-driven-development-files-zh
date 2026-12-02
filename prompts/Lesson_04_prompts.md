@@ -1,28 +1,28 @@
-# Lesson 04 — Prompts
+# 第 04 课 — 提示词
 
-## Prompt 1
+## 提示词 1
 
-We are writing AgentClinic, a place for AI agents to get relief from their humans. Look in the README.md for input from stakeholders.
+我们正在开发 AgentClinic，这是一个让 AI 智能体摆脱人类困扰、获得疗愈的地方。请查看 README.md 中来自利益相关者的意见。
 
-## Prompt 2
+## 提示词 2
 
-Let's create a "constitution" in a specs directory:
+我们在 specs 目录中创建一个“章程”：
 - `mission.md`
 - `tech-stack.md`
-- `roadmap.md` for high-level implementation order, in very small phases of work.
+- `roadmap.md`，用非常小的工作阶段描述高层级的实现顺序。
 
-Important: You *must* use your AskUserQuestion tool, grouped on these 3, before writing to disk.
+重要：在写入磁盘之前，你*必须*使用 AskUserQuestion 工具，就这 3 项分组向我提问。
 
-## Prompt 3
+## 提示词 3
 
-Use server-side TypeScript and recommend a framework.
+使用服务端 TypeScript，并推荐一个框架。
 
-## Prompt 4
+## 提示词 4
 
-Add a target audience to the mission:
-- Course students learning spec-driven development with AI coding agents
-- Developers giving AI coding demos at conference booths
+在使命中添加目标受众：
+- 正在学习使用 AI 编码智能体进行规格驱动开发的课程学员
+- 在会议展台进行 AI 编码演示的开发者
 
-## Prompt 5
+## 提示词 5
 
-In tech stack add that we use SQLite.
+在技术栈中添加我们使用 SQLite。

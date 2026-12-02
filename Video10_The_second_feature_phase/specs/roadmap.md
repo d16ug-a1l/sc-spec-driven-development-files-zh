@@ -1,51 +1,38 @@
-# Roadmap
+# 路线图
 
-Phases are intentionally focused — each one is a shippable slice of work, independently reviewable and testable.
+阶段刻意保持聚焦，每个阶段都是可独立评审、测试和发布的工作切片。
 
----
+## 阶段 1——Hello Hono ✅
+- 安装并配置 Hono 与 `tsx` 开发服务器
+- 单个 `/` 路由返回“AgentClinic 正在营业”
+- 确认 TypeScript 类型可端到端工作
 
-## Phase 1 — Hello Hono ✅
-- Install and configure Hono with `tsx` dev server
-- Single `/` route returning "AgentClinic is open for business"
-- Confirm TypeScript types work end-to-end
+## 阶段 2——智能体与病症
+- 服务端 JSX 布局组件（页头、导航、主内容区、页脚）
+- 基础 CSS、SQLite 数据库和首次迁移
+- `/agents`、`/agents/:id` 和 `/ailments` 页面
+- 建立智能体与病症的多对多关系
 
-## Phase 2 — Agents & Ailments
-- Server-side JSX layout component (header, nav, main, footer)
-- Basic CSS (custom properties, reset, typography)
-- All routes render inside the shared layout
-- SQLite database + first migration (`agents` table)
-- Seed a handful of fictional agents
-- `/agents` page listing all agents
-- `/agents/:id` page showing a single agent's profile (name, model type, current status, presenting complaints)
-- `ailments` table + seed data (e.g., "context-window claustrophobia", "prompt fatigue")
-- `/ailments` list page
-- Link agents to one or more ailments
+## 阶段 3——疗法目录
+- `therapies` 表和示例数据
+- `/therapies` 列表页面
+- 建立病症与推荐疗法的映射
 
-## Phase 3 — Therapies Catalog
-- `therapies` table + seed data
-- `/therapies` list page
-- Map ailments → recommended therapies
+## 阶段 4——预约
+- `appointments` 表
+- 从智能体详情页预约
+- 服务端校验和确认页面
 
-## Phase 4 — Appointment Booking
-- `appointments` table (agent, therapist, datetime, status)
-- Form to book an appointment from an agent's detail page
-- Basic validation and confirmation page
+## 阶段 5——员工仪表盘
+- `/dashboard` 显示智能体、待处理预约和进行中病症
+- 提供员工查看记录的表格
 
-## Phase 5 — Staff Dashboard
-- `/dashboard` with summary counts: agents, open appointments, ailments in-flight
-- Simple table views for staff to manage records
-- Mary's dashboard is now real
+## 阶段 6——打磨与无障碍
+- 检查响应式布局、语义化 HTML 和键盘操作
+- 确认所有新页面符合移动优先模式
 
-## Phase 6 — Polish & Accessibility
-- Responsive layout audit across all pages (mobile-first foundation established in Phase 1; Phase 6 ensures every new page and component follows the pattern)
-- Semantic HTML audit
-- Keyboard navigation and focus styles
+## 阶段 7——加固
+- 404、500 错误页面
+- 输入清理和基础日志中间件
 
-## Phase 7 — Hardening
-- Error pages (404, 500)
-- Input sanitization on all forms
-- Basic logging middleware
-
----
-
-Later phases (not yet planned): auth, email notifications, therapist profiles, reporting.
+后续阶段尚未规划：身份验证、邮件通知、治疗师档案和报表。

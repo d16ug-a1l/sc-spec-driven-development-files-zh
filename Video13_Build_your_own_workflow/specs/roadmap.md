@@ -1,61 +1,51 @@
-# Roadmap
+# 路线图
 
-Phases are intentionally small — each should be implementable in one focused session.
+每个阶段都应足够小，能够在一个专注的工作时段内完成。
 
----
+## 阶段 1：反馈表单（已完成）
 
-## Phase 1: Feedback Form (Complete)
+**目标：** 让访客提交对诊所的反馈。
 
-**Goal:** Let visitors submit feedback about the clinic.
+- [x] 通过迁移添加 `feedback` 表
+- [x] 写入若干示例反馈
+- [x] 构建 `FeedbackForm`
+- [x] 添加 POST 路由并持久化提交
+- [x] 构建 `FeedbackList`
+- [x] 在 `/feedback` 组合表单和列表
+- [x] 在导航中加入 `/feedback`
 
-- [x] Add `feedback` table to the database schema (migration)
-- [x] Seed a few example feedback entries
-- [x] Build `FeedbackForm` component (name, message fields)
-- [x] Add POST route to handle form submission and persist to DB
-- [x] Add `FeedbackList` component to display submitted feedback
-- [x] Wire up a `/feedback` page with form + list
-- [x] Link `/feedback` from the site navigation
+## 阶段 2：关于我们——内容
 
----
+**目标：** 用静态内容赋予诊所完整身份。
 
-## Phase 2: About Us Page — Content
+- [ ] 创建 `AboutUs` 页面
+- [ ] 编写讽刺风格的诊所历史、员工简介和创始故事
+- [ ] 添加 `/about` 路由
+- [ ] 在导航中加入 `/about`
 
-**Goal:** Give the clinic a real identity with static content.
+## 阶段 3：关于我们——地图
 
-- [ ] Create an `AboutUs` page component
-- [ ] Write satirical clinic history, staff bios, and "founding story"
-- [ ] Add `/about` route
-- [ ] Link `/about` from navigation
+**目标：** 在地图上显示诊所位置。
 
----
+- [ ] 确定地图嵌入方式（静态图片、iframe 或 API）
+- [ ] 在关于页面显示地址
+- [ ] 在页面中嵌入地图
+- [ ] 确保禁用 JavaScript 时仍能合理降级
 
-## Phase 3: About Us Page — Map
+## 阶段 4：客户评价——展示
 
-**Goal:** Show the clinic's location on a map.
+**目标：** 在站点中展示患者评价。
 
-- [ ] Decide on map embed approach (static image vs. iframe vs. API)
-- [ ] Add address display to the About Us page
-- [ ] Embed map on the page
-- [ ] Ensure it degrades gracefully without JavaScript
+- [ ] 通过迁移添加 `reviews` 表
+- [ ] 写入若干讽刺风格的示例评价
+- [ ] 构建 `ReviewsList`
+- [ ] 添加 `/reviews` 页面
 
----
+## 阶段 5：客户评价——提交
 
-## Phase 4: Customer Reviews — Display
+**目标：** 允许智能体和好奇的人类提交评价。
 
-**Goal:** Show patient testimonials on the site.
-
-- [ ] Add `reviews` table to schema (migration)
-- [ ] Seed a handful of satirical patient reviews
-- [ ] Build `ReviewsList` component
-- [ ] Add `/reviews` page
-
----
-
-## Phase 5: Customer Reviews — Submission
-
-**Goal:** Let agents (and curious humans) submit reviews.
-
-- [ ] Build `ReviewForm` component (agent name, rating, comment)
-- [ ] Add POST route to persist new reviews
-- [ ] Display submitted reviews on `/reviews`
-- [ ] Basic validation (required fields, rating range)
+- [ ] 构建 `ReviewForm`（名称、评分、评论）
+- [ ] 添加 POST 路由持久化评价
+- [ ] 在 `/reviews` 展示新评价
+- [ ] 校验必填字段和评分范围

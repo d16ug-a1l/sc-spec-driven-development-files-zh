@@ -1,38 +1,38 @@
-# Validation: Feedback Form
+# 验收：反馈表单
 
-Implementation is complete and ready to merge when all of the following pass.
+以下条件全部满足后，实现才可合并。
 
-## Automated Tests
+## 自动化测试
 
-- [ ] `npm test` exits 0 with no failures
-- [ ] `npm run typecheck` exits 0 with no type errors
+- [ ] `npm test` 返回 0
+- [ ] `npm run typecheck` 返回 0
 
-### Specific test coverage required
+必须覆盖：
 
-- [ ] `getAllFeedback()` returns seeded rows after migration + seed
-- [ ] `createFeedback()` persists a row and returns it with an `id` and `created_at`
-- [ ] `GET /feedback` responds with HTTP 200
-- [ ] `POST /feedback` with valid body redirects (HTTP 3xx) to `/feedback`
-- [ ] `POST /feedback` with missing `name` or `message` does not create a row
-- [ ] `FeedbackForm` renders inputs for name, email, message, and rating
-- [ ] `FeedbackList` renders a list when given items
-- [ ] `FeedbackList` renders the empty-state message when given an empty array
+- [ ] 迁移并写入示例数据后，`getAllFeedback()` 返回记录
+- [ ] `createFeedback()` 持久化记录，并返回 `id` 和 `created_at`
+- [ ] `GET /feedback` 返回 200
+- [ ] 合法 `POST /feedback` 重定向到 `/feedback`
+- [ ] 缺少名称或留言时不会创建记录
+- [ ] 表单渲染名称、邮箱、留言和评分输入
+- [ ] 列表渲染已有反馈
+- [ ] 空数组时显示空状态
 
-## Manual Checks
+## 手工检查
 
-- [ ] Visiting `/feedback` shows the form and any existing submissions
-- [ ] Submitting the form with all fields populated adds an entry that appears on page reload
-- [ ] Submitting without the required fields (name, message, rating) is prevented (HTML5 or server-side)
-- [ ] Email field is optional — form submits successfully without it
-- [ ] Rating accepts only 1–5; values outside that range are rejected
-- [ ] Reloading the page after submit does not re-submit (POST/redirect/GET pattern)
-- [ ] A "Feedback" link appears in the site navigation and routes correctly
+- [ ] `/feedback` 显示表单和已有反馈
+- [ ] 填写全部字段后新反馈出现在页面中
+- [ ] 缺少必填字段时无法提交，并显示中文提示
+- [ ] 不填写邮箱也可以提交
+- [ ] 评分只接受 1–5
+- [ ] 提交后刷新不会重复提交
+- [ ] 导航中的“反馈”链接可用
 
-## Tone Check
+## 语气检查
 
-- [ ] Form labels and placeholders use in-world language ("Agent ID", "Session Rating", etc.)
-- [ ] No jokes or satirical copy in the form structure itself — comedy is in the copy only
+- [ ] 标签和占位文字符合诊所世界观
+- [ ] 业务逻辑和结构保持清晰，不为了幽默增加复杂度
 
-## Definition of Done
+## 完成定义
 
-All automated tests pass, all manual checks are confirmed, and the branch is rebased cleanly onto `main` with no leftover debug code or `console.log` statements.
+自动化测试和手工检查全部通过，分支基于 `main` 干净变基，并且没有遗留调试代码或 `console.log`。

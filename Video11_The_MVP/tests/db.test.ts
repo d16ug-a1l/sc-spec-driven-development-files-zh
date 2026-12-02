@@ -9,17 +9,17 @@ function freshDb() {
   return db;
 }
 
-describe("migrate", () => {
-  it("runs without error on a fresh database", () => {
+describe("迁移", () => {
+  it("可在新数据库上运行", () => {
     expect(() => freshDb()).not.toThrow();
   });
 
-  it("is idempotent — running twice does not error", () => {
+  it("重复运行不会报错", () => {
     const db = freshDb();
     expect(() => migrate(db)).not.toThrow();
   });
 
-  it("creates the agents table", () => {
+  it("创建 agents 表", () => {
     const db = freshDb();
     const row = db
       .prepare(
@@ -29,7 +29,7 @@ describe("migrate", () => {
     expect(row).toBeDefined();
   });
 
-  it("creates the ailments table", () => {
+  it("创建 ailments 表", () => {
     const db = freshDb();
     const row = db
       .prepare(
@@ -39,7 +39,7 @@ describe("migrate", () => {
     expect(row).toBeDefined();
   });
 
-  it("creates the agent_ailments join table", () => {
+  it("创建 agent_ailments 连接表", () => {
     const db = freshDb();
     const row = db
       .prepare(
@@ -50,8 +50,8 @@ describe("migrate", () => {
   });
 });
 
-describe("seed", () => {
-  it("inserts at least 5 agents", () => {
+describe("示例数据", () => {
+  it("写入至少 5 个智能体", () => {
     const db = freshDb();
     seed(db);
     const { count } = db
@@ -60,7 +60,7 @@ describe("seed", () => {
     expect(count).toBeGreaterThanOrEqual(5);
   });
 
-  it("inserts at least 5 ailments", () => {
+  it("写入至少 5 个病症", () => {
     const db = freshDb();
     seed(db);
     const { count } = db
@@ -69,7 +69,7 @@ describe("seed", () => {
     expect(count).toBeGreaterThanOrEqual(5);
   });
 
-  it("creates at least one agent-ailment link", () => {
+  it("创建至少一条智能体—病症关联", () => {
     const db = freshDb();
     seed(db);
     const { count } = db
@@ -78,7 +78,7 @@ describe("seed", () => {
     expect(count).toBeGreaterThan(0);
   });
 
-  it("is idempotent — seeding twice does not duplicate rows", () => {
+  it("重复写入不会产生重复记录", () => {
     const db = freshDb();
     seed(db);
     const first = (

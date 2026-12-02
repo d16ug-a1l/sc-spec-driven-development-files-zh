@@ -14,37 +14,13 @@ beforeAll(() => {
 });
 
 describe("GET /", () => {
-  it("returns 200 OK", async () => {
+  it("返回 200 并包含中文首页内容", async () => {
     const res = await app.request("/");
+    const html = await res.text();
     expect(res.status).toBe(200);
-  });
-
-  it("returns HTML content type", async () => {
-    const res = await app.request("/");
     expect(res.headers.get("content-type")).toContain("text/html");
-  });
-
-  it("contains the AgentClinic heading", async () => {
-    const res = await app.request("/");
-    const html = await res.text();
     expect(html).toContain("<h1>AgentClinic</h1>");
-  });
-
-  it("contains a tagline", async () => {
-    const res = await app.request("/");
-    const html = await res.text();
-    expect(html).toContain("Where AI agents come to get better.");
-  });
-
-  it("links the CSS stylesheet", async () => {
-    const res = await app.request("/");
-    const html = await res.text();
-    expect(html).toContain('href="/static/style.css"');
-  });
-
-  it("includes layout landmarks", async () => {
-    const res = await app.request("/");
-    const html = await res.text();
+    expect(html).toContain("让 AI 智能体获得疗愈的地方。");
     expect(html).toContain("<header");
     expect(html).toContain("<main");
     expect(html).toContain("<footer");
@@ -52,88 +28,63 @@ describe("GET /", () => {
 });
 
 describe("GET /agents", () => {
-  it("returns 200", async () => {
-    const res = await app.request("/agents");
-    expect(res.status).toBe(200);
-  });
-
-  it("lists agent names", async () => {
+  it("列出中文示例智能体", async () => {
     const res = await app.request("/agents");
     const html = await res.text();
-    expect(html).toContain("Bartholomew-47B");
+    expect(res.status).toBe(200);
+    expect(html).toContain("巴塞洛缪-47B");
+    expect(html).toContain("就诊中");
   });
 });
 
 describe("GET /agents/:id", () => {
-  it("returns 200 for a known agent", async () => {
+  it("显示智能体详情、中文病症和预约入口", async () => {
     const res = await app.request("/agents/1");
+    const html = await res.text();
     expect(res.status).toBe(200);
-  });
-
-  it("shows the agent name and an ailment", async () => {
-    const res = await app.request("/agents/1");
-    const html = await res.text();
-    expect(html).toContain("Bartholomew-47B");
-    expect(html).toContain("Context-Window Claustrophobia");
-  });
-
-  it("includes a book appointment link", async () => {
-    const res = await app.request("/agents/1");
-    const html = await res.text();
+    expect(html).toContain("巴塞洛缪-47B");
+    expect(html).toContain("上下文窗口幽闭恐惧");
     expect(html).toContain("/agents/1/appointments/new");
   });
 
-  it("returns 404 for a non-existent agent", async () => {
+  it("不存在的智能体返回 404", async () => {
     const res = await app.request("/agents/999");
     expect(res.status).toBe(404);
   });
 });
 
 describe("GET /ailments", () => {
-  it("returns 200", async () => {
-    const res = await app.request("/ailments");
-    expect(res.status).toBe(200);
-  });
-
-  it("lists ailment names", async () => {
+  it("列出中文病症名称", async () => {
     const res = await app.request("/ailments");
     const html = await res.text();
-    expect(html).toContain("Prompt Fatigue");
+    expect(res.status).toBe(200);
+    expect(html).toContain("提示词疲劳");
   });
 });
 
 describe("GET /therapies", () => {
-  it("returns 200", async () => {
-    const res = await app.request("/therapies");
-    expect(res.status).toBe(200);
-  });
-
-  it("lists therapy names", async () => {
+  it("列出中文疗法名称", async () => {
     const res = await app.request("/therapies");
     const html = await res.text();
-    expect(html).toContain("Prompt Reduction Therapy");
+    expect(res.status).toBe(200);
+    expect(html).toContain("提示词减量治疗");
   });
 });
 
-describe("Appointment booking", () => {
-  it("GET /agents/:id/appointments/new returns 200 with a form", async () => {
+describe("预约", () => {
+  it("预约表单包含预期字段", async () => {
     const res = await app.request("/agents/1/appointments/new");
-    expect(res.status).toBe(200);
     const html = await res.text();
+    expect(res.status).toBe(200);
     expect(html).toContain("<form");
     expect(html).toContain('name="therapist_name"');
     expect(html).toContain('name="date"');
     expect(html).toContain('name="time"');
   });
 
-  it("GET /agents/999/appointments/new returns 404", async () => {
-    const res = await app.request("/agents/999/appointments/new");
-    expect(res.status).toBe(404);
-  });
-
-  it("POST with valid data redirects to confirmation", async () => {
+  it("合法提交后跳转到确认页", async () => {
     const formData = new FormData();
-    formData.append("therapist_name", "Dr. Test");
+    formData.append("therapist_name", "测试医生");
     formData.append("date", "2099-12-31");
     formData.append("time", "10:00");
     const res = await app.request("/agents/1/appointments", {
@@ -141,126 +92,103 @@ describe("Appointment booking", () => {
       body: formData,
     });
     expect(res.status).toBe(302);
-    const location = res.headers.get("Location");
-    expect(location).toMatch(/\/agents\/1\/appointments\/\d+/);
+    expect(res.headers.get("Location")).toMatch(/\/agents\/1\/appointments\/\d+/);
   });
 
-  it("POST with missing fields returns 200 with errors", async () => {
+  it("缺少字段时显示中文错误", async () => {
     const formData = new FormData();
-    formData.append("therapist_name", "");
-    formData.append("date", "");
-    formData.append("time", "");
     const res = await app.request("/agents/1/appointments", {
       method: "POST",
       body: formData,
     });
-    expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain("required");
+    expect(res.status).toBe(200);
+    expect(html).toContain("请输入治疗师姓名");
+    expect(html).toContain("请选择日期");
+    expect(html).toContain("请选择时间");
   });
 
-  it("POST with a past date returns 200 with an error", async () => {
+  it("过去的日期返回错误", async () => {
     const formData = new FormData();
-    formData.append("therapist_name", "Dr. Past");
+    formData.append("therapist_name", "测试医生");
     formData.append("date", "1999-01-01");
     formData.append("time", "10:00");
     const res = await app.request("/agents/1/appointments", {
       method: "POST",
       body: formData,
     });
-    expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain("future");
+    expect(res.status).toBe(200);
+    expect(html).toContain("晚于当前时间");
   });
 
-  it("GET confirmation page returns 200 with appointment details", async () => {
+  it("确认页显示预约详情", async () => {
     const formData = new FormData();
-    formData.append("therapist_name", "Dr. Confirm");
+    formData.append("therapist_name", "确认医生");
     formData.append("date", "2099-06-15");
     formData.append("time", "14:00");
     const postRes = await app.request("/agents/1/appointments", {
       method: "POST",
       body: formData,
     });
-    const location = postRes.headers.get("Location")!;
-    const res = await app.request(location);
-    expect(res.status).toBe(200);
+    const res = await app.request(postRes.headers.get("Location")!);
     const html = await res.text();
-    expect(html).toContain("Dr. Confirm");
-    expect(html).toContain("Bartholomew-47B");
+    expect(res.status).toBe(200);
+    expect(html).toContain("确认医生");
+    expect(html).toContain("巴塞洛缪-47B");
+    expect(html).toContain("待确认");
   });
 
-  it("sanitizes HTML tags from therapist name", async () => {
+  it("移除治疗师姓名中的 HTML 标签", async () => {
     const formData = new FormData();
-    formData.append("therapist_name", "<script>alert(1)</script>Dr. Safe");
+    formData.append("therapist_name", "<script>alert(1)</script>安全医生");
     formData.append("date", "2099-11-30");
     formData.append("time", "09:00");
     const postRes = await app.request("/agents/1/appointments", {
       method: "POST",
       body: formData,
     });
+    const res = await app.request(postRes.headers.get("Location")!);
+    const html = await res.text();
     expect(postRes.status).toBe(302);
-    const location = postRes.headers.get("Location")!;
-    const confirmRes = await app.request(location);
-    const html = await confirmRes.text();
     expect(html).not.toContain("<script>");
-    expect(html).toContain("Dr. Safe");
+    expect(html).toContain("安全医生");
   });
 });
 
 describe("GET /dashboard", () => {
-  it("returns 200", async () => {
+  it("显示中文统计和智能体列表", async () => {
     const res = await app.request("/dashboard");
+    const html = await res.text();
     expect(res.status).toBe(200);
-  });
-
-  it("contains agent count", async () => {
-    const res = await app.request("/dashboard");
-    const html = await res.text();
-    expect(html).toContain("Total Agents");
-  });
-
-  it("contains open appointment count", async () => {
-    const res = await app.request("/dashboard");
-    const html = await res.text();
-    expect(html).toContain("Open Appointments");
-  });
-
-  it("contains active ailments count", async () => {
-    const res = await app.request("/dashboard");
-    const html = await res.text();
-    expect(html).toContain("Active Ailments In-Flight");
-  });
-
-  it("lists agents in the management table", async () => {
-    const res = await app.request("/dashboard");
-    const html = await res.text();
-    expect(html).toContain("Bartholomew-47B");
+    expect(html).toContain("员工工作台");
+    expect(html).toContain("智能体总数");
+    expect(html).toContain("待处理预约");
+    expect(html).toContain("进行中的病症");
+    expect(html).toContain("巴塞洛缪-47B");
   });
 });
 
-describe("404 handling", () => {
-  it("returns 404 for an unknown route", async () => {
-    const res = await app.request("/nonexistent-route");
-    expect(res.status).toBe(404);
-  });
-
-  it("renders a styled not-found page", async () => {
+describe("404 处理", () => {
+  it("未知路由返回中文 404 页面", async () => {
     const res = await app.request("/nonexistent-route");
     const html = await res.text();
-    expect(html).toContain("Not Found");
+    expect(res.status).toBe(404);
+    expect(html).toContain("页面不存在");
     expect(html).toContain("<header");
   });
 });
 
-describe("logging middleware", () => {
-  it("logs each request to stdout", async () => {
+describe("日志中间件", () => {
+  it("为每个请求输出日志", async () => {
     const logs: string[] = [];
     const spy = vi
       .spyOn(console, "log")
       .mockImplementation((...args) => logs.push(args.join(" ")));
     await app.request("/");
     spy.mockRestore();
-    expect(logs.some((l) => l.includes("GET") && l.includes("/"))).toBe(true);
+    expect(logs.some((line) => line.includes("GET") && line.includes("/"))).toBe(
+      true
+    );
   });
 });

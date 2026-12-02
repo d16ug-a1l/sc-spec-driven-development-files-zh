@@ -1,46 +1,30 @@
-# Plan: About Us Page — Content
+# 计划：关于我们页面——内容
 
-No database work required for this phase — all content is static.
+本阶段不需要数据库，全部内容为静态文本。
 
----
+## 任务组 1：页面组件
 
-## Group 1: Page Component
+1. 创建 `src/pages/AboutUs.tsx`：
+   - 使用 `<Layout>` 包裹
+   - 依次渲染使命、历史、员工、联系方式与营业时间
+   - 全部文案符合诊所世界观
+   - 员工简介包含种子数据中的伊芙琳·瓦茨医生和马库斯·陈医生
 
-1. Create `src/pages/AboutUs.tsx`:
-   - Wraps content in `<Layout>`
-   - Four sections rendered in order: Mission, History, Staff, Contact & Hours
-   - All copy written fully in-world (see requirements for tone guidance)
-   - Staff bios should reference Dr. Evelyn Watts and Dr. Marcus Chen (names already in seed data)
+## 任务组 2：路由
 
----
+2. 创建 `src/routes/about.tsx`，`GET /` 渲染 `<AboutUs />`，无需数据库参数
+3. 在 `src/app.tsx` 注册 `app.route("/about", aboutRouter())`
 
-## Group 2: Route
+## 任务组 3：导航
 
-2. Create `src/routes/about.tsx`:
-   - `GET /` renders `<AboutUs />`
-   - No database argument needed — export `aboutRouter()` with no parameters
+4. 在页头加入 `<a href="/about">关于我们</a>`
 
-3. Register in `src/app.tsx`:
-   - Import `aboutRouter` and add `app.route("/about", aboutRouter())`
+## 任务组 4：测试
 
----
-
-## Group 3: Navigation
-
-4. Add an "About" link to `src/components/Header.tsx`:
-   - `<a href="/about">About</a>` as a new `<li>` in the nav list
-
----
-
-## Group 4: Tests
-
-5. Add to `tests/app.test.tsx` — `describe("GET /about")`:
-   - Returns 200
-   - Contains `<h1>` with "About" or clinic name
-   - Contains the word "mission" (case-insensitive) somewhere on the page
-   - Contains at least one staff name (e.g. "Dr. Evelyn Watts")
-   - Contains contact or hours information
-
-6. Add to `tests/components.test.tsx` — `describe("AboutUs")`:
-   - Renders all four sections (mission, history, staff, contact)
-   - Renders inside a `<Layout>` (contains `<header` and `<footer`)
+5. 在 `tests/app.test.tsx` 中测试：
+   - 返回 200
+   - 包含 `<h1>`
+   - 包含使命相关内容
+   - 包含至少一位员工姓名
+   - 包含联系方式或营业时间
+6. 在 `tests/components.test.tsx` 中测试 `AboutUs` 渲染四个部分，并包含页头与页脚

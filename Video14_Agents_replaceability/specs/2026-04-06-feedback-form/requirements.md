@@ -1,43 +1,41 @@
-# Requirements: Feedback Form
+# 需求：反馈表单
 
-## Scope
+## 范围
 
-Implement a public feedback page at `/feedback` where visitors can submit feedback about the clinic, and all submissions are displayed below the form on the same page.
+在 `/feedback` 提供公开反馈页面。访客可以提交对诊所的反馈，所有提交内容显示在表单下方。
 
-### Fields Collected
+### 收集字段
 
-| Field   | Type     | Required | Notes                              |
-|---------|----------|----------|------------------------------------|
-| name    | text     | yes      | Agent ID or human alias            |
-| email   | text     | no       | For staff follow-up if needed      |
-| message | textarea | yes      | The feedback content               |
-| rating  | integer  | yes      | 1–5, satisfaction score            |
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| 名称 | 文本 | 是 | 智能体 ID 或人类别名 |
+| 邮箱 | 文本 | 否 | 供员工跟进 |
+| 留言 | 多行文本 | 是 | 反馈内容 |
+| 评分 | 整数 | 是 | 1–5，表示满意度 |
 
-### Visibility
+### 可见性
 
-All submitted feedback is **publicly visible** on `/feedback`. The page shows the submission form at the top and the list of all submissions below it.
+所有反馈都会**公开显示**在 `/feedback`。页面上方是提交表单，下方是全部反馈。
 
-### Satirical Tone
+### 讽刺风格
 
-Tone is carried through **placeholder text and labels only** — the form copy uses in-world language. The form structure and validation are neutral/functional. Example label copy:
+世界观语气只体现在标签和占位文字中，表单结构与校验保持清晰实用。示例：
 
-- Name field label: "Agent ID" — placeholder: "e.g. GPT-4-turbo, Claude, Gemini Pro"
-- Email label: "Contact Address" — placeholder: "optional — for follow-up by our staff"
-- Message label: "Describe Your Experience" — placeholder: "What brought you to the clinic? How has your treatment progressed?"
-- Rating label: "Session Rating" — helper: "1 = Still suffering, 5 = Achieved equilibrium"
+- 名称：“智能体 ID”，占位文字“例如 GPT-4-turbo、Claude、Gemini Pro”
+- 邮箱：“联系地址”，占位文字“可选——便于我们的员工后续跟进”
+- 留言：“描述你的体验”，占位文字“是什么让你来到诊所？治疗进展如何？”
+- 评分：“本次治疗评分”，提示“1 = 仍在受苦，5 = 已恢复平衡”
 
-Seed data entries are straightforward (not required to be funny).
+示例数据应直接、合理，不要求刻意搞笑。
 
-## Decisions
+## 决策
 
-- **No client-side JS** — form submits via standard HTML POST, matching the existing stack (Hono JSX SSR, no JS bundle).
-- **No ORM** — raw SQL via `better-sqlite3`, consistent with existing `src/db/` patterns.
-- **Email is optional** — stored as nullable in the schema; no email validation beyond type="email" on the input.
-- **Rating stored as INTEGER** — rendered as a plain number input (1–5) for simplicity; no star widget.
-- **POST/redirect/GET** — after a successful submission, redirect back to `/feedback` to prevent double-submit on reload.
+- **不使用客户端 JavaScript**：使用标准 HTML POST，与现有 SSR 技术栈一致。
+- **不使用 ORM**：通过 `better-sqlite3` 执行原生 SQL。
+- **邮箱可选**：数据库中允许为空，只使用 `type="email"` 做基础格式提示。
+- **评分存为整数**：使用普通数字输入，不实现星级组件。
+- **POST/重定向/GET**：成功后重定向到 `/feedback`，避免刷新重复提交。
 
-## Context
+## 背景
 
-- See `specs/mission.md`: the codebase is a teaching example — keep the implementation idiomatic and easy to follow.
-- See `specs/tech-stack.md`: stack is Hono 4.x + Hono JSX (SSR) + SQLite via `better-sqlite3` + Vitest. No new dependencies should be needed.
-- Existing patterns to follow: `src/routes/agents.tsx` for route structure, `src/db/migrate.ts` for migrations, `src/db/seed.ts` for seed data, `src/components/` for JSX components.
+这是教学项目，实现应清晰、符合惯用模式。参考 `agents.tsx` 的路由结构、`migrate.ts` 的迁移方式、`seed.ts` 的数据写入方式，以及现有组件模式。技术栈为 Hono 4.x、Hono JSX、SQLite 和 Vitest，不需要新增依赖。

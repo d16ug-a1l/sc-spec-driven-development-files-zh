@@ -1,33 +1,33 @@
-# Phase 1 Requirements — Hello Hono
+# 第一阶段需求——Hello Hono
 
-## Scope
+## 范围
 
-Install and configure Hono with a `tsx` dev server. Expose a single `/` route that renders a minimal HTML home page via Hono JSX. Confirm TypeScript types work end-to-end.
+安装并配置 Hono 与 `tsx` 开发服务器，提供单个 `/` 路由，通过 Hono JSX 渲染最小 HTML 首页，并确认 TypeScript 类型可端到端工作。
 
-## Out of Scope
+## 不在范围内
 
-- No shared layout or navigation (Phase 2)
-- No test framework setup (Vitest deferred to a later phase)
-- No database or additional routes
-- No CI/CD pipeline
+- 不实现共享布局或导航（第二阶段）
+- 不配置测试框架（Vitest 留到后续阶段）
+- 不实现数据库或额外路由
+- 不建立 CI/CD
 
-## Decisions
+## 决策
 
-### Pin Hono version
-Record the exact Hono version in `package.json` with no range prefix (e.g., `"hono": "4.x.y"`). Future phases must not silently upgrade without deliberate review.
+### 固定 Hono 版本
 
-### Enforce strict TypeScript
-`tsconfig.json` must include `"strict": true`. This is non-negotiable from the first commit so the codebase never accumulates loose types.
+在 `package.json` 中记录精确的 Hono 版本，不加范围前缀，例如 `"hono": "4.x.y"`。后续阶段不得未经评审就静默升级。
 
-## Context
+### 启用严格 TypeScript
 
-This phase exists to prove the baseline works: Node runs TypeScript, Hono serves a response, and the dev loop is functional. Nothing more.
+`tsconfig.json` 必须包含 `"strict": true`。从第一次提交起就执行这一要求，避免代码中积累宽松类型。
 
-The home page should render an `<h1>` containing "AgentClinic" and a short tagline that reflects the mission. The route returns HTML, not a plain string — Hono JSX handles the rendering.
+## 背景
 
-This is the first visible page a developer sees when they clone and run the project.
+本阶段用于验证基础链路：Node 能运行 TypeScript，Hono 能返回响应，开发循环可用。除此之外不增加功能。
 
-## Stakeholder Notes
+首页应渲染包含 `AgentClinic` 的 `<h1>` 和体现使命的简短标语。路由返回 HTML，而不是普通字符串；渲染由 Hono JSX 完成。这是开发者克隆并运行项目后看到的第一个页面。
 
-- **Mary** needs TypeScript end-to-end (satisfied by `strict: true` + successful `tsc --noEmit`)
-- **Steve** has no requirements yet; this phase is plumbing only
+## 利益相关者备注
+
+- **Mary** 需要端到端 TypeScript：由 `strict: true` 和成功执行 `tsc --noEmit` 满足。
+- **Steve** 本阶段尚无可执行要求；本阶段只搭建基础管道。

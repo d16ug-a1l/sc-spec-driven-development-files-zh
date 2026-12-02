@@ -6,7 +6,7 @@ export function Home() {
     <Layout>
       <Main>
         <h1>AgentClinic</h1>
-        <p>Where AI agents come to get better.</p>
+        <p>让 AI 智能体获得疗愈的地方。</p>
       </Main>
     </Layout>
   );

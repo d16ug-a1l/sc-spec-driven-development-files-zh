@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maintain CHANGELOG.md from git commit history."""
+"""根据 Git 提交历史维护 CHANGELOG.md。"""
 
 import subprocess
 import sys
@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 def git_log(since_date=None):
-    """Return commits as {date: [subject, ...]} ordered newest-first."""
+    """返回按日期分组、最新优先的提交：{日期: [标题, ...]}。"""
     cmd = ["git", "log", "--format=%ad|%s", "--date=short"]
     if since_date:
         cmd.append(f"--after={since_date}")
@@ -23,7 +23,7 @@ def git_log(since_date=None):
 
 
 def last_date_in_changelog(path):
-    """Return the first ## YYYY-MM-DD heading found, or None."""
+    """返回找到的第一个 ## YYYY-MM-DD 日期标题，不存在时返回 None。"""
     for line in path.read_text().splitlines():
         if line.startswith("## "):
             candidate = line[3:].strip()
@@ -50,28 +50,28 @@ def main():
     if not changelog.exists():
         by_date = git_log()
         if not by_date:
-            print("No commits found — nothing to write.")
+            print("没有找到提交，无需写入。")
             sys.exit(0)
-        content = ["# Changelog\n"] + render_sections(by_date)
+        content = ["# 变更日志\n"] + render_sections(by_date)
         changelog.write_text("".join(content))
         total = sum(len(v) for v in by_date.values())
-        print(f"Created CHANGELOG.md with {total} entries across {len(by_date)} date(s).")
+        print(f"已创建 CHANGELOG.md，共 {total} 条记录，覆盖 {len(by_date)} 个日期。")
     else:
         last = last_date_in_changelog(changelog)
         by_date = git_log(since_date=last)
-        # --after is exclusive, but drop last date if present to be safe
+        # --after 为排他条件；为稳妥起见，仍移除最后记录的日期
         by_date.pop(last, None)
         if not by_date:
-            print("No new commits since last entry — CHANGELOG.md is up to date.")
+            print("最后一条记录之后没有新提交，CHANGELOG.md 已是最新。")
             sys.exit(0)
         existing = changelog.read_text()
         lines = existing.splitlines(keepends=True)
-        # Insert new sections after the title line
+        # 在标题行之后插入新章节
         insert_at = 1 if lines and lines[0].startswith("# ") else 0
         updated = "".join(lines[:insert_at] + render_sections(by_date) + lines[insert_at:])
         changelog.write_text(updated)
         total = sum(len(v) for v in by_date.values())
-        print(f"Added {total} new entries to CHANGELOG.md.")
+        print(f"已向 CHANGELOG.md 添加 {total} 条新记录。")
 
 
 if __name__ == "__main__":

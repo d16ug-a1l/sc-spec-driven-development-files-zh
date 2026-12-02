@@ -1,51 +1,51 @@
-# Tech Stack
+# 技术栈
 
-## Language & Runtime
+## 语言与运行时
 
-- **TypeScript 5.5** — strict mode, compiled with `tsc`
-- **Node.js** — runtime via `@hono/node-server`
-- **tsx** — TypeScript execution for development watch mode (`tsx watch`)
+- **TypeScript 5.5**：严格模式，通过 `tsc` 编译
+- **Node.js**：使用 `@hono/node-server` 运行
+- **tsx**：通过 `tsx watch` 直接运行 TypeScript
 
-## Backend / API Layer
+## 后端与 API
 
-- **Hono 4.x** — lightweight, fast web framework
-  - Routes defined in `src/routes/` (agents, ailments, therapies, appointments, dashboard)
-  - Middleware in `src/middleware/` (logger)
-  - No REST/GraphQL/tRPC abstraction — Hono routing is the API layer
+- **Hono 4.x**：轻量、高性能 Web 框架
+  - 路由位于 `src/routes/`
+  - 中间件位于 `src/middleware/`
+  - 不额外引入 REST/GraphQL/tRPC 抽象
 
-## Frontend
+## 前端
 
-- **Hono JSX** — server-side rendering via `.tsx` components; no client-side framework
-  - Components live in `src/components/`
-  - Pages live in `src/pages/`
-  - No hydration, no JavaScript bundle sent to the browser
-- **Vanilla CSS** — single stylesheet at `static/style.css`
+- **Hono JSX**：服务端渲染 `.tsx` 组件，不使用客户端框架
+  - 组件位于 `src/components/`，页面位于 `src/pages/`
+  - 不进行 hydration，也不向浏览器发送 JavaScript 包
+- **原生 CSS**：单一样式表 `static/style.css`
 
-## Database / Persistence
+## 数据库与持久化
 
-- **SQLite** — via `better-sqlite3` (synchronous, embedded)
-  - Database file: `agentclinic.db`
-  - Schema managed by `src/db/migrate.ts` (hand-written migrations, no ORM)
-  - Seed data via `src/db/seed.ts` / `npm run seed`
-  - Types defined in `src/db/types.ts`
+- 使用 **SQLite**（通过 `better-sqlite3`）持久化数据
+- 数据库文件为 `agentclinic.db`
+- 迁移由 `src/db/migrate.ts` 管理，不使用 ORM
+- 示例数据由 `src/db/seed.ts` 和 `npm run seed` 写入
+- 类型定义位于 `src/db/types.ts`
 
-## Testing
+## 测试
 
-- **Vitest 4.x** — test runner
-  - `tests/app.test.tsx` — route/integration tests
-  - `tests/components.test.tsx` — component rendering tests
-  - `tests/db.test.ts` — database layer tests
-  - Run with `npm test` (`vitest run --passWithNoTests`)
+- **Vitest 4.x**
+  - `tests/app.test.tsx`：路由与集成测试
+  - `tests/components.test.tsx`：组件渲染测试
+  - `tests/db.test.ts`：数据库测试
+  - 通过 `npm test` 运行
 
-## Tooling
+## 工具
 
-- **TypeScript compiler** — `npm run build` (compile), `npm run typecheck` (check only)
-- **tsx** — `npm run dev` (watch mode, no compile step needed)
-- No linter or formatter currently configured
+- `npm run build`：编译
+- `npm run typecheck`：仅类型检查
+- `npm run dev`：监听模式开发服务器
+- 当前未配置 linter 或 formatter
 
-## Gaps / Future Considerations
+## 待改进事项
 
-- No linter (ESLint) or formatter (Prettier) — worth adding for a teaching codebase
-- No ORM — direct SQL is intentional for clarity, but could introduce Drizzle/Kysely later
-- No CI pipeline defined
-- No client-side interactivity layer — if forms need progressive enhancement, consider HTMX
+- 可考虑加入 ESLint 和 Prettier
+- 直接使用 SQL 是为了教学清晰；未来可评估 Drizzle/Kysely
+- 尚未定义 CI 流水线
+- 如需渐进增强，可考虑 HTMX

@@ -1,87 +1,59 @@
-# Validation — MVP (Phases 3–7)
+# 验收——MVP（阶段 3–7）
 
-The MVP is complete and ready to merge when all three criteria below pass for every phase.
+每个阶段都满足以下条件后，MVP 才可合并。
 
----
+## 1. TypeScript 编译通过
 
-## 1. TypeScript Compiles Clean
-
-```
+```bash
 npx tsc --noEmit
 ```
 
-Must exit with code 0 and no errors or warnings.
+必须返回 0，且没有错误或警告。
 
----
+## 2. Vitest 测试
 
-## 2. Vitest Unit Tests
-
-Run with:
-
-```
+```bash
 npm test
 ```
 
-All tests must pass. Required coverage by phase:
+所有测试必须通过，并按阶段覆盖：
 
-### Phase 3 — Therapies
-- `therapies` table exists with expected columns after migration.
-- `ailment_therapies` join table exists after migration.
-- After seeding, `SELECT COUNT(*) FROM therapies` returns ≥ 5.
-- At least one `ailment_therapies` row exists after seeding.
-- Running seed twice does not duplicate rows.
-- `GET /therapies` returns HTTP 200 and lists therapy names.
+### 阶段 3——疗法
 
-### Phase 4 — Appointments
-- `appointments` table exists with expected columns after migration.
-- `POST /appointments` with valid data returns HTTP 302 redirect to confirmation.
-- `POST /appointments` with missing required fields returns HTTP 400 with error message in body.
-- `GET /appointments/:id/confirmation` for a known appointment returns HTTP 200.
-- `GET /agents/:id` for a seeded agent includes a "Book Appointment" link.
+- `therapies` 和 `ailment_therapies` 表存在
+- 疗法不少于 5 个，且至少有一条病症—疗法关联
+- 重复写入示例数据不会产生重复记录
+- `GET /therapies` 返回 200 并列出疗法名称
 
-### Phase 5 — Dashboard
-- `GET /dashboard` returns HTTP 200.
-- Response body includes summary counts (agents, open appointments, ailments).
+### 阶段 4——预约
 
-### Phase 6 — Accessibility (automated)
-- All new route responses include `<main>`, `<header>`, and `<footer>` landmarks.
-- All new route responses include a `<h1>` element.
+- `appointments` 表存在
+- 合法预约返回 302 并跳转到确认页面
+- 缺少必填字段时返回错误
+- 已知预约的确认页面返回 200
+- 智能体详情包含预约链接
 
-### Phase 7 — Hardening
-- `GET /nonexistent-route` returns HTTP 404 and HTML (not a stack trace).
-- Request logger middleware emits a line to stdout for each request (spy on `console.log` or similar).
+### 阶段 5——仪表盘
 
----
+- `GET /dashboard` 返回 200
+- 响应包含智能体、待处理预约和病症统计
 
-## 3. Manual Smoke Test Checklist
+### 阶段 6——无障碍
 
-Start the dev server (`npm run dev`) and verify each item visually in a browser.
+- 新路由响应包含 `<main>`、`<header>`、`<footer>` 和 `<h1>`
 
-### Phase 3 — Therapies
-- [ ] `/therapies` lists at least 5 therapies with names and descriptions.
-- [ ] Nav contains a working link to `/therapies`.
-- [ ] Ailment detail or list page shows recommended therapies.
+### 阶段 7——加固
 
-### Phase 4 — Appointment Booking
-- [ ] Agent detail page (`/agents/:id`) has a "Book Appointment" link/button.
-- [ ] Booking form pre-fills the agent name/ID.
-- [ ] Submitting the form with all valid fields redirects to a confirmation page.
-- [ ] Confirmation page displays the booked agent, therapist, and datetime.
-- [ ] Submitting with missing fields re-renders the form with visible error messages.
+- 不存在的路由返回 404 HTML，而不是堆栈信息
+- 日志中间件为每个请求输出一行信息
 
-### Phase 5 — Dashboard
-- [ ] `/dashboard` loads without error.
-- [ ] Summary counts for agents, open appointments, and ailments are visible.
-- [ ] Tables or lists for recent agents and open appointments are rendered.
-- [ ] Nav contains a working link to `/dashboard`.
+## 3. 手工冒烟测试
 
-### Phase 6 — Polish & Accessibility
-- [ ] At 375px viewport, all pages (Phases 3–5) stack vertically with no horizontal scroll.
-- [ ] All interactive elements have a visible focus ring when navigated by keyboard (Tab key).
-- [ ] Booking form is fully operable without a mouse (Tab, Enter, Shift+Tab).
-- [ ] Each page has a single `<h1>` and a logical heading hierarchy.
-
-### Phase 7 — Hardening
-- [ ] Visiting a nonexistent URL (e.g., `/does-not-exist`) renders a styled 404 page, not a raw error.
-- [ ] Dev server console shows one log line per request with method, path, status, and timing.
-- [ ] Submitting the booking form with `<script>` tags in text fields does not render script tags in the confirmation page.
+- 疗法页面列出至少 5 条疗法，导航链接可用
+- 智能体可打开预约表单，合法提交后显示确认页
+- 缺少字段或日期无效时，表单显示中文错误提示
+- 仪表盘加载成功，统计和表格可见
+- 375px 宽度下无横向滚动，键盘焦点清晰
+- 不存在的 URL 显示样式化 404 页面
+- 请求日志包含方法、路径、状态和耗时
+- 表单中的 `<script>` 内容不会在确认页执行或原样渲染

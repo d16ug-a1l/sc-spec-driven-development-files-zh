@@ -1,42 +1,39 @@
-# Vercel Database Options with Good Local DX
+# 兼顾本地开发体验的 Vercel 数据库方案
 
-**Context:** Relational SQL, willing to use a compatible local alternative (not strict parity required), Vercel-native services are acceptable.
+**背景：** 需要关系型 SQL，允许在本地使用兼容替代方案，不要求严格一致；可以接受 Vercel 原生服务。
 
-## Top Choices
+## 首选方案
 
-### 1. Neon (Recommended)
-Vercel's first-party Postgres integration. Serverless Postgres with branching, instant cold starts, and a generous free tier.
+### 1. Neon（推荐）
 
-- **Prod:** Neon (Postgres-compatible, deployed via Vercel integration)
-- **Local:** `docker run postgres` or `brew install postgresql` — same SQL dialect, same ORM
-- **DX:** Vercel dashboard integration, connection strings auto-injected via env vars
-- **Caveat:** Serverless connection pooling requires `@neondatabase/serverless` or a pooler like PgBouncer for high-concurrency
+Vercel 官方 Postgres 集成，提供支持分支、快速冷启动和较充足免费额度的无服务器 Postgres。
 
-### 2. Vercel Postgres (powered by Neon)
-Same as Neon but provisioned directly from the Vercel dashboard with zero config.
+- **生产：** Neon，通过 Vercel 集成部署
+- **本地：** `docker run postgres` 或 `brew install postgresql`，SQL 方言和 ORM 相同
+- **开发体验：** 通过 Vercel 仪表盘集成，环境变量自动注入连接字符串
+- **注意：** 高并发场景需使用 `@neondatabase/serverless` 或 PgBouncer 等连接池
 
-- **Local:** Standard Postgres locally; swap the `DATABASE_URL` env var
-- **Best for:** Teams that want everything in one dashboard
+### 2. Vercel Postgres（由 Neon 提供）
 
-### 3. Turso (libSQL / SQLite-compatible)
-Edge-native SQLite with HTTP replication. Great if "close enough" means SQLite locally.
+与 Neon 基本一致，但可直接从 Vercel 仪表盘创建，无需额外配置。本地仍可使用标准 Postgres，并替换 `DATABASE_URL`。
 
-- **Prod:** Turso hosted libSQL
-- **Local:** SQLite file — same engine, exact parity, zero infra
-- **DX:** `turso dev` spins up a local replica; Drizzle ORM has first-class support
-- **Caveat:** Not standard Postgres — limited ecosystem compared to PG
+### 3. Turso（libSQL / SQLite 兼容）
+
+边缘原生 SQLite，支持 HTTP 复制；适合本地也继续使用 SQLite 的项目。
+
+- **生产：** Turso 托管 libSQL
+- **本地：** SQLite 文件，使用同一引擎，无需额外基础设施
+- **开发体验：** `turso dev` 启动本地副本，Drizzle 提供良好支持
+- **注意：** 不是标准 Postgres，生态范围较小
 
 ### 4. Supabase
-Hosted Postgres with extras (auth, storage, realtime).
 
-- **Prod:** Supabase cloud
-- **Local:** `supabase start` runs a full local stack via Docker
-- **Caveat:** Heavier local setup; overkill if you don't need the extras
+托管 Postgres，并提供身份验证、存储和实时功能。`supabase start` 可通过 Docker 启动完整本地栈，但只使用数据库时会显得较重。
 
-## ORM Recommendation
+## ORM 建议
 
-For any of the Postgres options, **Drizzle ORM** or **Prisma** both work well with Vercel + local Postgres. Drizzle is lighter and has excellent Turso/libSQL support too.
+Postgres 方案均可配合 **Drizzle ORM** 或 **Prisma**。Drizzle 更轻量，也对 Turso/libSQL 支持良好。
 
-## Recommendation
+## 建议
 
-Start with **Vercel Postgres (Neon)** — provision it from the dashboard, use a local Postgres via Docker for dev, and connect with Drizzle or Prisma. Zero friction, standard SQL, easy to migrate later.
+从 **Vercel Postgres（Neon）** 开始，在仪表盘创建生产数据库，本地使用 Docker Postgres，并通过 Drizzle 或 Prisma 连接。标准 SQL 便于后续迁移。

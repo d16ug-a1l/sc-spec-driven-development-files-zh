@@ -1,5 +1,6 @@
 import { FC } from "hono/jsx";
 import { Layout } from "./Layout";
+import { statusLabel } from "../status";
 
 type Stats = {
   agentCount: number;
@@ -33,30 +34,30 @@ export const Dashboard: FC<DashboardProps> = ({
   ailments,
 }) => (
   <Layout>
-    <h1>Staff Dashboard</h1>
+    <h1>员工工作台</h1>
 
     <div class="grid">
       <article>
         <h2>{stats.agentCount}</h2>
-        <p>Total Agents</p>
+        <p>智能体总数</p>
       </article>
       <article>
         <h2>{stats.openAppointmentCount}</h2>
-        <p>Open Appointments</p>
+        <p>待处理预约</p>
       </article>
       <article>
         <h2>{stats.activeAilmentCount}</h2>
-        <p>Active Ailments In-Flight</p>
+        <p>进行中的病症</p>
       </article>
     </div>
 
-    <h2>Agents</h2>
+    <h2>智能体</h2>
     <table>
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Model</th>
-          <th>Status</th>
+          <th>名称</th>
+          <th>模型</th>
+          <th>状态</th>
         </tr>
       </thead>
       <tbody>
@@ -66,23 +67,23 @@ export const Dashboard: FC<DashboardProps> = ({
               <a href={`/agents/${a.id}`}>{a.name}</a>
             </td>
             <td>{a.model_type}</td>
-            <td>{a.status.replace("_", " ")}</td>
+            <td>{statusLabel(a.status)}</td>
           </tr>
         ))}
       </tbody>
     </table>
 
-    <h2>Upcoming Appointments</h2>
+    <h2>即将到来的预约</h2>
     {appointments.length === 0 ? (
-      <p>No open appointments.</p>
+      <p>暂无待处理预约。</p>
     ) : (
       <table>
         <thead>
           <tr>
-            <th>Agent</th>
-            <th>Therapist</th>
-            <th>Scheduled</th>
-            <th>Status</th>
+            <th>智能体</th>
+            <th>治疗师</th>
+            <th>预约时间</th>
+            <th>状态</th>
           </tr>
         </thead>
         <tbody>
@@ -91,19 +92,19 @@ export const Dashboard: FC<DashboardProps> = ({
               <td>{ap.agent_name}</td>
               <td>{ap.therapist_name}</td>
               <td>{ap.scheduled_at}</td>
-              <td>{ap.status}</td>
+              <td>{statusLabel(ap.status)}</td>
             </tr>
           ))}
         </tbody>
       </table>
     )}
 
-    <h2>Ailments</h2>
+    <h2>病症</h2>
     <table>
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Agents Affected</th>
+          <th>名称</th>
+          <th>受影响智能体</th>
         </tr>
       </thead>
       <tbody>

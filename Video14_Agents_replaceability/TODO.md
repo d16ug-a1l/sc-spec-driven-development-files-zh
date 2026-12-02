@@ -1,10 +1,10 @@
-# TODO
+# 待办事项
 
-## Now
+## 当前
 
-- Feedback form
+- 反馈表单
 
-## Next
+## 后续
 
-- Customer reviews
-- About us page with address and map
+- 客户评价
+- 带地址和地图的关于我们页面

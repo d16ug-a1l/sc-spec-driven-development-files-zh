@@ -1,37 +1,37 @@
-# Validation: About Us Page — Content
+# 验收：关于我们页面——内容
 
-Implementation is complete and ready to merge when all of the following pass.
+以下条件全部满足后，实现才可合并。
 
-## Automated Tests
+## 自动化测试
 
-- [ ] `npm test` exits 0 with no failures
-- [ ] `npm run typecheck` exits 0 with no type errors
+- [ ] `npm test` 返回 0
+- [ ] `npm run typecheck` 返回 0
 
-### Specific test coverage required
+必须覆盖：
 
-- [ ] `GET /about` responds with HTTP 200
-- [ ] Response HTML contains an `<h1>` heading
-- [ ] Response HTML contains mission-related content
-- [ ] Response HTML contains at least one staff name (e.g. "Dr. Evelyn Watts")
-- [ ] Response HTML contains contact or hours information
-- [ ] `AboutUs` component renders all four content sections
-- [ ] `AboutUs` component renders within `<Layout>` (contains `<header` and `<footer`)
+- [ ] `GET /about` 返回 200
+- [ ] 响应包含 `<h1>`
+- [ ] 响应包含使命相关内容
+- [ ] 响应包含至少一位员工姓名
+- [ ] 响应包含联系方式或营业时间
+- [ ] `AboutUs` 渲染四个内容部分
+- [ ] 页面位于 `<Layout>` 中，包含 `<header>` 和 `<footer>`
 
-## Manual Checks
+## 手工检查
 
-- [ ] Visiting `/about` renders a full page with header and footer
-- [ ] All four sections are visible when scrolling: Mission, History, Staff, Contact & Hours
-- [ ] The "About" nav link appears in the header and routes correctly
-- [ ] Staff bios read as coherent in-world profiles (not placeholder text)
-- [ ] Clinic history references AI-specific events or concepts (not generic filler)
-- [ ] Contact section includes address and hours in in-world language
+- [ ] `/about` 显示带页头和页脚的完整页面
+- [ ] 滚动时四个部分按顺序显示
+- [ ] 导航中的“关于我们”链接正确跳转
+- [ ] 员工简介是连贯的虚构档案，而不是占位文字
+- [ ] 诊所历史引用 AI 相关事件或概念
+- [ ] 联系部分包含符合世界观的地址和营业时间
 
-## Tone Check
+## 语气检查
 
-- [ ] All four sections are written fully in-world — no "Lorem ipsum" or placeholder copy
-- [ ] Staff names and specialisations are AI-themed and consistent with existing seed data names
-- [ ] Tone is played straight throughout — no winking at the reader
+- [ ] 四个部分全部采用诊所世界观
+- [ ] 员工姓名和专长与现有数据保持一致
+- [ ] 全文以严肃临床口吻讲述，不对读者“眨眼示意”
 
-## Definition of Done
+## 完成定义
 
-All automated tests pass, all manual checks confirmed, no leftover TODOs or placeholder text in the component, and the branch is rebased cleanly onto `main`.
+自动化测试和手工检查全部通过，没有遗留 TODO 或占位文字，分支基于 `main` 干净变基。

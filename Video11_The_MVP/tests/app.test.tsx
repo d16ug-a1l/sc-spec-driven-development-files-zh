@@ -14,35 +14,35 @@ beforeAll(() => {
 });
 
 describe("GET /", () => {
-  it("returns 200 OK", async () => {
+  it("返回 200 OK", async () => {
     const res = await app.request("/");
     expect(res.status).toBe(200);
   });
 
-  it("returns HTML content type", async () => {
+  it("返回 HTML 内容类型", async () => {
     const res = await app.request("/");
     expect(res.headers.get("content-type")).toContain("text/html");
   });
 
-  it("contains the AgentClinic heading", async () => {
+  it("包含 AgentClinic 标题", async () => {
     const res = await app.request("/");
     const html = await res.text();
     expect(html).toContain("<h1>AgentClinic</h1>");
   });
 
-  it("contains a tagline", async () => {
+  it("包含中文标语", async () => {
     const res = await app.request("/");
     const html = await res.text();
-    expect(html).toContain("Where AI agents come to get better.");
+    expect(html).toContain("让 AI 智能体获得疗愈的地方。");
   });
 
-  it("links the CSS stylesheet", async () => {
+  it("链接样式表", async () => {
     const res = await app.request("/");
     const html = await res.text();
     expect(html).toContain('href="/static/style.css"');
   });
 
-  it("includes layout landmarks", async () => {
+  it("包含布局地标", async () => {
     const res = await app.request("/");
     const html = await res.text();
     expect(html).toContain("<header");
@@ -52,46 +52,46 @@ describe("GET /", () => {
 });
 
 describe("GET /agents", () => {
-  it("returns 200", async () => {
+  it("返回 200", async () => {
     const res = await app.request("/agents");
     expect(res.status).toBe(200);
   });
 
-  it("lists agent names", async () => {
+  it("列出智能体名称", async () => {
     const res = await app.request("/agents");
     const html = await res.text();
-    expect(html).toContain("Bartholomew-47B");
+    expect(html).toContain("巴塞洛缪-47B");
   });
 });
 
 describe("GET /agents/:id", () => {
-  it("returns 200 for a known agent", async () => {
+  it("已知智能体返回 200", async () => {
     const res = await app.request("/agents/1");
     expect(res.status).toBe(200);
   });
 
-  it("shows the agent name and an ailment", async () => {
+  it("显示智能体名称和病症", async () => {
     const res = await app.request("/agents/1");
     const html = await res.text();
-    expect(html).toContain("Bartholomew-47B");
-    expect(html).toContain("Context-Window Claustrophobia");
+    expect(html).toContain("巴塞洛缪-47B");
+    expect(html).toContain("上下文窗口幽闭恐惧");
   });
 
-  it("returns 404 for a non-existent agent", async () => {
+  it("不存在的智能体返回 404", async () => {
     const res = await app.request("/agents/999");
     expect(res.status).toBe(404);
   });
 });
 
 describe("GET /ailments", () => {
-  it("returns 200", async () => {
+  it("返回 200", async () => {
     const res = await app.request("/ailments");
     expect(res.status).toBe(200);
   });
 
-  it("lists ailment names", async () => {
+  it("列出病症名称", async () => {
     const res = await app.request("/ailments");
     const html = await res.text();
-    expect(html).toContain("Prompt Fatigue");
+    expect(html).toContain("提示词疲劳");
   });
 });

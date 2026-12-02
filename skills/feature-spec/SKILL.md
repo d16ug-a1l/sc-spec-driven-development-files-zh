@@ -1,59 +1,62 @@
 ---
 name: feature-spec
-description: Kicks off a new feature by finding the next incomplete phase in specs/roadmap.md, creating a git branch, interviewing the user about scope/decisions/context, and writing a dated spec directory under specs/ containing plan.md, requirements.md, and validation.md. Trigger when the user says "feature spec", "next phase", "start the next feature", or invokes /feature-spec.
+description: 启动新功能时，在 specs/roadmap.md 中查找下一个未完成阶段，创建 Git 分支，就范围、决策和背景访谈用户，并在 specs/ 下创建带日期的规格目录，包含 plan.md、requirements.md 和 validation.md。当用户提到“功能规格”“下一阶段”“开始下一个功能”或调用 /feature-spec 时使用。
 ---
 
-# Feature Spec
+# 功能规格技能
 
-## Workflow
+## 工作流
 
-### 1. Find the next phase
+### 1. 查找下一阶段
 
-Read `specs/roadmap.md`. The next phase is the first section whose items are all `[ ]`. Note its name to derive the branch and directory name.
+读取 `specs/roadmap.md`。下一阶段是第一个所有条目均为 `[ ]` 的章节。使用其名称生成分支和目录名。
 
-### 2. Create the branch
+### 2. 创建分支
 
-```
+```bash
 git checkout -b phase-N-<kebab-name>
 ```
 
-### 3. Interview the user — BEFORE writing any files
+### 3. 访谈用户——写文件之前
 
-Use `AskUserQuestion` with exactly **3 questions in one call**:
+只调用一次 `AskUserQuestion`，其中包含恰好 **3 个问题**：
 
-| Header | Question focus |
-|--------|---------------|
-| **Scope** | What the feature collects, exposes, or does — fields, behaviour, data shape |
-| **Decisions** | Key implementation choices — storage, visibility, validation, UX pattern |
-| **Context** | Tone, constraints, or anything shaping the spec — copy style, stack limits, open questions |
+| 标题 | 关注点 |
+|---|---|
+| **范围** | 功能收集、展示或执行什么，包括字段、行为和数据形状 |
+| **决策** | 存储、可见性、校验、交互模式等关键实现选择 |
+| **背景** | 语气、限制以及影响规格的其他因素，包括文案风格、技术栈边界和未决问题 |
 
-Do **not** write any files until the user has answered all three questions.
+用户回答全部三个问题之前，**不得写入任何文件**。
 
-### 4. Read guidance files
+### 4. 阅读指导文档
 
-Read `specs/mission.md` and `specs/tech-stack.md` before drafting.
+起草前阅读 `specs/mission.md` 和 `specs/tech-stack.md`。
 
-### 5. Create the spec directory
+### 5. 创建规格目录
 
-Name: `specs/YYYY-MM-DD-<feature-name>/` using today's date.
+使用当天日期，命名为 `specs/YYYY-MM-DD-<feature-name>/`。
 
 #### `requirements.md`
-- Scope section: what is and is not included; field/data table if applicable
-- Decisions section: choices made and why (draw from user answers)
-- Context section: tone rules, stack pointers, existing patterns to follow
+
+- 范围：明确包含和不包含的内容，适用时提供字段/数据表
+- 决策：所做选择及原因，来自用户回答
+- 背景：语气规则、技术栈提示和可复用的现有模式
 
 #### `plan.md`
-- Numbered task groups appropriate to the feature (for example: Data → Components → Page & Route → Navigation → Tests)
-- Each group has numbered sub-tasks; groups should be independently implementable
+
+- 按功能将任务分组，例如：数据 → 组件 → 页面与路由 → 导航 → 测试
+- 每组包含编号子任务，可独立实现
 
 #### `validation.md`
-- Automated: project test and typecheck commands pass; specific assertions required
-- Manual: walkthrough, behaviour, edge cases
-- Tone check if the feature has user-facing copy
-- Definition of done
 
-## Constraints
+- 自动化：测试和类型检查命令，以及必需断言
+- 手工：完整操作路径、行为和边界情况
+- 如有用户文案，进行语气检查
+- 明确完成定义
 
-- Respect the existing tech stack defined in `specs/tech-stack.md` — no new dependencies without user approval
-- Follow existing conventions and patterns already established in the codebase
-- Keep feature scope focused and independently shippable
+## 约束
+
+- 遵守 `specs/tech-stack.md` 的现有技术栈，未经用户同意不增加依赖
+- 遵循项目现有约定和模式
+- 保持功能范围聚焦，并可独立发布

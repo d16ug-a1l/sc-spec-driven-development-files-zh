@@ -1,12 +1,11 @@
-# Changelog
+# 变更日志
 
 ## 2026-03-31
-- Revise roadmap phases for clarity and scope adjustments
-- Implement mobile-first CSS with custom properties and responsive media queries
-- Add tests for layout and components, configure Vitest
-- Implement Phase 1: Hello Hono with layout components
+- 为清晰度和范围调整而修订路线图阶段
+- 使用自定义属性和响应式媒体查询实现移动优先 CSS
+- 为布局和组件添加测试，并配置 Vitest
+- 实现第一阶段：带有布局组件的 Hello Hono
 
 ## 2026-03-30
-- Add foundational project documentation and tech stack definition
-- Add foundational project documentation and tech stack definition
-- Initial project scaffold
+- 添加基础项目文档和技术栈定义
+- 初始化项目骨架

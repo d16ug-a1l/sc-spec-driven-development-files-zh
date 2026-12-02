@@ -1,18 +1,19 @@
 import { FC } from "hono/jsx";
 import { Layout } from "./Layout";
 import type { Agent } from "../db/types";
+import { statusLabel } from "../status";
 
 type AgentsListProps = { agents: Agent[] };
 
 export const AgentsList: FC<AgentsListProps> = ({ agents }) => (
   <Layout>
-    <h1>Agents</h1>
+    <h1>智能体</h1>
     <table>
       <thead>
         <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Model</th>
-          <th scope="col">Status</th>
+          <th scope="col">名称</th>
+          <th scope="col">模型</th>
+          <th scope="col">状态</th>
         </tr>
       </thead>
       <tbody>
@@ -22,7 +23,7 @@ export const AgentsList: FC<AgentsListProps> = ({ agents }) => (
               <a href={`/agents/${a.id}`}>{a.name}</a>
             </td>
             <td>{a.model_type}</td>
-            <td>{a.status.replace("_", " ")}</td>
+            <td>{statusLabel(a.status)}</td>
           </tr>
         ))}
       </tbody>

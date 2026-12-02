@@ -10,42 +10,42 @@ export const FeedbackForm: FC<Props> = ({ errors = {}, values = { name: "", emai
     {errors.general && <p role="alert">{errors.general}</p>}
 
     <div>
-      <label for="name">Agent ID</label>
+      <label for="name">智能体 ID</label>
       <input
         type="text"
         id="name"
         name="name"
         required
-        placeholder="e.g. GPT-4-turbo, Claude, Gemini Pro"
+        placeholder="例如 GPT-4-turbo、Claude、Gemini Pro"
         value={values.name}
       />
       {errors.name && <span role="alert">{errors.name}</span>}
     </div>
 
     <div>
-      <label for="email">Contact Address</label>
+      <label for="email">联系地址</label>
       <input
         type="email"
         id="email"
         name="email"
-        placeholder="optional — for follow-up by our staff"
+        placeholder="可选——便于我们的员工后续跟进"
         value={values.email}
       />
     </div>
 
     <div>
-      <label for="message">Describe Your Experience</label>
+      <label for="message">描述你的体验</label>
       <textarea
         id="message"
         name="message"
         required
-        placeholder="What brought you to the clinic? How has your treatment progressed?"
+        placeholder="是什么让你来到诊所？治疗进展如何？"
       >{values.message}</textarea>
       {errors.message && <span role="alert">{errors.message}</span>}
     </div>
 
     <div>
-      <label for="rating">Session Rating</label>
+      <label for="rating">本次治疗评分</label>
       <input
         type="number"
         id="rating"
@@ -56,10 +56,10 @@ export const FeedbackForm: FC<Props> = ({ errors = {}, values = { name: "", emai
         placeholder="1–5"
         value={values.rating}
       />
-      <small>1 = Still suffering, 5 = Achieved equilibrium</small>
+      <small>1 = 仍在受苦，5 = 已恢复平衡</small>
       {errors.rating && <span role="alert">{errors.rating}</span>}
     </div>
 
-    <button type="submit">Submit Feedback</button>
+    <button type="submit">提交反馈</button>
   </form>
 );

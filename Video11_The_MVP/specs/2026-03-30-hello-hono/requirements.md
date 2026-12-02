@@ -1,36 +1,35 @@
-# Phase 1 Requirements — Hello Hono
+# 第一阶段需求——Hello Hono
 
-## Scope
+## 范围
 
-Install and configure Hono with a `tsx` dev server. Expose a single `/` route that renders a minimal HTML home page via Hono JSX. Confirm TypeScript types work end-to-end.
+安装并配置 Hono 与 `tsx` 开发服务器，提供单个 `/` 路由，通过 Hono JSX 渲染最小 HTML 首页，并确认 TypeScript 类型可端到端工作。
 
-## Out of Scope
+## 不在范围内
 
-- No shared layout or navigation (Phase 2)
-- No Vitest tests written for this phase (framework is installed; tests begin in Phase 2)
-- No database or additional routes
-- No CI/CD pipeline
+- 不实现共享布局或导航（第二阶段）
+- 本阶段不编写 Vitest 测试；框架安装后从第二阶段开始测试
+- 不实现数据库或额外路由
+- 不建立 CI/CD
 
-## Decisions
+## 决策
 
-### Pin Hono version
-Record the exact Hono version in `package.json` with no range prefix (e.g., `"hono": "4.x.y"`). Future phases must not silently upgrade without deliberate review.
+### 固定 Hono 版本
 
-### Enforce strict TypeScript
-`tsconfig.json` must include `"strict": true`. This is non-negotiable from the first commit so the codebase never accumulates loose types.
+在 `package.json` 中记录精确版本，例如 `"hono": "4.x.y"`，不得静默升级。
 
-### Mobile-first responsive design
-All CSS must be written mobile-first: base styles target small screens; `min-width` media queries enhance for larger viewports. CSS custom properties must be used for spacing and color tokens. The `<meta name="viewport">` tag must be present in the layout. This baseline applies to every phase — responsive design is never deferred.
+### 启用严格 TypeScript
 
-## Context
+`tsconfig.json` 必须包含 `"strict": true`，从第一次提交起执行。
 
-This phase exists to prove the baseline works: Node runs TypeScript, Hono serves a response, and the dev loop is functional. Nothing more.
+### 移动优先响应式设计
 
-The home page should render an `<h1>` containing "AgentClinic" and a short tagline that reflects the mission. The route returns HTML, not a plain string — Hono JSX handles the rendering.
+所有 CSS 必须移动优先：基础样式面向小屏，`min-width` 媒体查询增强大屏。间距和颜色使用 CSS 自定义属性，布局必须包含 `<meta name="viewport">`。该基线适用于后续所有阶段。
 
-This is the first visible page a developer sees when they clone and run the project.
+## 背景
 
-## Stakeholder Notes
+本阶段验证 Node、TypeScript、Hono 和开发循环。首页应包含 `AgentClinic` 标题和简短标语，并由 Hono JSX 渲染 HTML。
 
-- **Mary** needs TypeScript end-to-end (satisfied by `strict: true` + successful `tsc --noEmit`)
-- **Steve** requires responsive design on modern browsers — satisfied by mobile-first CSS with viewport meta tag from this phase forward
+## 利益相关者备注
+
+- **Mary**：需要端到端 TypeScript 支持。
+- **Steve**：需要现代浏览器中的响应式设计，本阶段起通过移动优先 CSS 和 viewport 元标签满足。
